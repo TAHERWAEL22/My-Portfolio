@@ -30,7 +30,7 @@ export const projects: Project[] = [
     tags: ["AI", "Gemini 2.0 Flash", "Next.js 14", "Vercel"],
     icon: BrainCircuit,
     color: "border-cyber-orange/50",
-    link: "https://ai-gym-coach-v2.vercel.app/.",
+    link: "https://ai-gym-coach-v2.vercel.app/",
     github: "https://github.com/TAHERWAEL22",
     documentation: {
       summary: "ARIA is a flagship AI fitness companion designed to transcend generic advice by acting as a real-time, personalized coach. Powered by Gemini 2.0 Flash, it provides a 24/7 interactive experience that adapts to the user's progress, offering sophisticated workout generation and macro analysis where artificial intelligence meets physical excellence.",
