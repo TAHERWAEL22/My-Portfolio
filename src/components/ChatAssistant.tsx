@@ -9,13 +9,13 @@ type Message = { role: "user" | "assistant"; content: string };
 
 const SUGGESTIONS = [
   "What does Taher build?",
-  "Tell me about ARIA",
   "What's his tech stack?",
-  "Is he available for internships?",
+  "طاهر بيبني إيه؟",
+  "إيه التقنيات اللي بيشتغل بيها؟",
 ];
 
 const GREETING =
-  "Hi. I'm Taher's AI assistant. Ask me anything about his projects, skills, education or experience.";
+  "Hi. I'm Taher's AI assistant. Ask me anything about his projects, skills, education or experience - in English or Arabic.\n\nأهلاً. أنا المساعد الذكي بتاع طاهر. اسألني عن مشاريعه ومهاراته وخبراته، بالعربي أو بالإنجليزي.";
 
 const ChatAssistant = () => {
   const [available, setAvailable] = useState(false);
@@ -160,6 +160,9 @@ const ChatAssistant = () => {
                 </p>
                 <p className="mt-1 text-xs text-gray-500">
                   AI assistant. Answers from his real projects and background.
+                  <span dir="rtl" className="block">
+                    مساعد ذكي، بيجاوب من مشاريعه وخبراته الحقيقية.
+                  </span>
                 </p>
               </div>
             </header>
@@ -168,6 +171,7 @@ const ChatAssistant = () => {
               {messages.map((message, index) => (
                 <div
                   key={`${message.role}-${index}`}
+                  dir="auto"
                   className={cn(
                     "max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed",
                     message.role === "user"
@@ -228,6 +232,7 @@ const ChatAssistant = () => {
                   onChange={(event) => setDraft(event.target.value)}
                   placeholder="Ask about projects, skills, experience..."
                   maxLength={700}
+                  dir="auto"
                   className="flex-1 bg-transparent text-sm text-white placeholder:text-gray-600 focus:outline-none"
                 />
                 <button
