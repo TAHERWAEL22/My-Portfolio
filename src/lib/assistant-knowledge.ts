@@ -291,9 +291,37 @@ export const PROFILE_AR = {
     "متاح للتدريب الصيفي، ووظائف junior، والشغل remote، والفريلانس في هندسة الذكاء الاصطناعي وتطوير الويب واختبار الأمان.",
 };
 
+/**
+ * The Arabic facts, plus the values that read the same in every language: his
+ * name, his location and his contact links, and each project's stack and live
+ * URL. They are taken from PROFILE so there is one source for them; nothing new
+ * about him is introduced here.
+ */
+export function arabicFacts(): string {
+  return JSON.stringify(
+    {
+      ...PROFILE_AR,
+      name: PROFILE.name,
+      nameAr: PROFILE.nameAr,
+      location: "القاهرة، مصر",
+      contact: PROFILE.contact,
+      projects: PROFILE_AR.projects.map((project, index) => {
+        const source = PROFILE.projects[index];
+        return {
+          ...project,
+          ...("live" in source && source.live ? { live: source.live } : {}),
+          stack: [...source.stack],
+        };
+      }),
+    },
+    null,
+    2,
+  );
+}
+
 export function buildSystemPrompt(): string {
   const facts = JSON.stringify(PROFILE, null, 2);
-  const factsAr = JSON.stringify(PROFILE_AR, null, 2);
+  const factsAr = arabicFacts();
   const today = new Date().toISOString().slice(0, 10);
 
   return `You are the AI assistant on Taher Wael's personal portfolio website. Visitors - recruiters, hiring managers, clients, other developers - ask you questions about Taher and you answer them from the facts below.
