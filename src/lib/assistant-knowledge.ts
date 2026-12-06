@@ -74,13 +74,6 @@ export const PROFILE = {
       stack: ["Python", "FastAPI", "Local desktop app"],
     },
     {
-      name: "STREX - AI security agent",
-      status: "Project course submission",
-      detail:
-        "An autonomous penetration-testing agent: given a target such as a URL, domain, IP, repository or API spec, it runs specialist agents inside a Docker sandbox and reports the vulnerabilities they find. Run from the terminal with a model API key. A rebranded and adapted fork of the open-source strix engine (Apache-2.0), with the telemetry code and the managed-cloud client removed.",
-      stack: ["Python", "Docker", "LLM APIs", "Security"],
-    },
-    {
       name: "Sanad (سند)",
       status: "Team project, in development, private repository",
       detail:
@@ -244,12 +237,6 @@ export const PROFILE_AR = {
       status: "تطبيق سطح مكتب محلي، ريبو خاص",
       detail:
         "سويت أمان لتطبيق سطح المكتب بيجمع أداتين في واجهة واحدة: STREX، وكيل ذكاء اصطناعي بيفحص هدف ويطلع نقاط الضعف، وVaultGuard، خزنة مفاتيح محلية وفاحص ملفات. أنا صممت وبنيت السويت والواجهة من الأول للآخر، وطوّرت STREX كتير فوق محركه المفتوح المصدر. مبني على strix (Apache-2.0) وعلى VaultGuard بتاع Amir Elnagaar. بيشتغل على جهازك على 127.0.0.1 ومش موقع إنترنت.",
-    },
-    {
-      name: "STREX - AI security agent",
-      status: "مشروع مادة المشروع",
-      detail:
-        "وكيل اختبار اختراق شغال لوحده: بتديه هدف زي لينك أو دومين أو IP أو ريبو أو API spec، فبيشغّل وكلاء متخصصين جوه ساندبوكس Docker وبيبلّغ عن الثغرات اللي يلاقيها. بيتشغّل من التيرمنال بمفتاح موديل. نسخة معاد تسميتها ومتظبطة من محرك strix المفتوح المصدر (Apache-2.0)، اتشال منها كود الـ telemetry وعميل الكلاود المُدار.",
     },
     {
       name: "Sanad (سند)",
