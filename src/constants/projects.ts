@@ -43,7 +43,7 @@ export const projects: Project[] = [
     icon: BrainCircuit,
     color: "border-cyber-orange/50",
     link: "https://ai-gym-coach-v2.vercel.app/",
-    github: "",
+    github: "https://github.com/TAHERWAEL22/AI-Gym-Coach-V2",
     documentation: {
       summary:
         "ARIA is an AI fitness coach. A visitor sets a goal and gets a workout plan, a nutrition breakdown and a chat that keeps the thread of the conversation. It is a small Flask service deployed as a Python serverless function on Vercel, with a static HTML, CSS and JavaScript front end served from the same function, and Google's Gemini API doing the coaching. The API key lives only in the server environment.",
@@ -101,15 +101,15 @@ export const projects: Project[] = [
     id: "strex",
     title: "STREX - AI security agent",
     description:
-      "An autonomous penetration-testing agent. Give it a target - a URL, domain, IP, repository or API spec - and it runs specialist agents inside a Docker sandbox, then reports the vulnerabilities they find. Built on the open-source strix engine (Apache-2.0) and extended.",
+      "An autonomous penetration-testing agent. Give it a target - a URL, domain, IP, repository or API spec - and it runs specialist agents inside a Docker sandbox, then reports the vulnerabilities they find. A penetration-testing agent he rebranded and adapted from the open-source strix engine (Apache-2.0), with telemetry and the managed-cloud client removed.",
     tags: ["Python", "Docker", "LLM APIs", "Security"],
     icon: Terminal,
     color: "border-cyber-orange/50",
     link: "",
-    github: "",
+    github: "https://github.com/TAHERWAEL22/STREX",
     documentation: {
       summary:
-        "STREX is an autonomous penetration-testing agent. Given a target, it runs a team of specialist agents inside a Docker sandbox, lets them probe the target with real tools, and reports the vulnerabilities they find. It runs from the terminal with a model API key, and it is the submission for this term's project course. Built on the open-source strix engine (Apache-2.0), which Taher extended.",
+        "STREX is an autonomous penetration-testing agent. Given a target, it runs a team of specialist agents inside a Docker sandbox, lets them probe the target with real tools, and reports the vulnerabilities they find. It runs from the terminal with a model API key, and it is the submission for this term's project course. STREX is a rebranded and adapted fork of the open-source strix engine (Apache-2.0): the scanning engine, agents and tools come from that project, the package, command and interface text are renamed, and the telemetry code and the managed-cloud client are removed.",
       techStack: [
         "Python package, installed and run from the terminal",
         "Docker sandbox for every action",

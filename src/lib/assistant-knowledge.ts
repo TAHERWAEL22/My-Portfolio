@@ -75,9 +75,9 @@ export const PROFILE = {
     },
     {
       name: "STREX - AI security agent",
-      status: "Project course submission, private repository",
+      status: "Project course submission",
       detail:
-        "An autonomous penetration-testing agent: given a target such as a URL, domain, IP, repository or API spec, it runs specialist agents inside a Docker sandbox and reports the vulnerabilities they find. Run from the terminal with a model API key. Built on the open-source strix engine (Apache-2.0), which Taher extended.",
+        "An autonomous penetration-testing agent: given a target such as a URL, domain, IP, repository or API spec, it runs specialist agents inside a Docker sandbox and reports the vulnerabilities they find. Run from the terminal with a model API key. A rebranded and adapted fork of the open-source strix engine (Apache-2.0), with the telemetry code and the managed-cloud client removed.",
       stack: ["Python", "Docker", "LLM APIs", "Security"],
     },
     {
@@ -247,9 +247,9 @@ export const PROFILE_AR = {
     },
     {
       name: "STREX - AI security agent",
-      status: "مشروع مادة المشروع، ريبو خاص",
+      status: "مشروع مادة المشروع",
       detail:
-        "وكيل اختبار اختراق شغال لوحده: بتديه هدف زي لينك أو دومين أو IP أو ريبو أو API spec، فبيشغّل وكلاء متخصصين جوه ساندبوكس Docker وبيبلّغ عن الثغرات اللي يلاقيها. بيتشغّل من التيرمنال بمفتاح موديل. مبني على محرك strix المفتوح المصدر (Apache-2.0) اللي اتطوّر بعد كده.",
+        "وكيل اختبار اختراق شغال لوحده: بتديه هدف زي لينك أو دومين أو IP أو ريبو أو API spec، فبيشغّل وكلاء متخصصين جوه ساندبوكس Docker وبيبلّغ عن الثغرات اللي يلاقيها. بيتشغّل من التيرمنال بمفتاح موديل. نسخة معاد تسميتها ومتظبطة من محرك strix المفتوح المصدر (Apache-2.0)، اتشال منها كود الـ telemetry وعميل الكلاود المُدار.",
     },
     {
       name: "Sanad (سند)",
