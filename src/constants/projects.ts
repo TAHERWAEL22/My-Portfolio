@@ -5,7 +5,6 @@ import {
   ShoppingCart,
   Mic,
   Cpu,
-  Terminal,
   Lock,
   Calculator,
   Globe,
@@ -95,35 +94,6 @@ export const projects: Project[] = [
       ],
       architecture:
         "A FastAPI application that runs on the machine it is installed on and listens on 127.0.0.1 only, so there is nothing to open from the internet. Files, keys and scan history stay under data/ on that machine. The STREX part shells out to the STREX engine inside Docker; everything VaultGuard does works without Docker or a model key. Both original repositories stay unchanged; this is the combined product.",
-    },
-  },
-  {
-    id: "strex",
-    title: "STREX - AI security agent",
-    description:
-      "An autonomous penetration-testing agent. Give it a target - a URL, domain, IP, repository or API spec - and it runs specialist agents inside a Docker sandbox, then reports the vulnerabilities they find. A penetration-testing agent he rebranded and adapted from the open-source strix engine (Apache-2.0), with telemetry and the managed-cloud client removed.",
-    tags: ["Python", "Docker", "LLM APIs", "Security"],
-    icon: Terminal,
-    color: "border-cyber-orange/50",
-    link: "",
-    github: "https://github.com/TAHERWAEL22/STREX",
-    documentation: {
-      summary:
-        "STREX is an autonomous penetration-testing agent. Given a target, it runs a team of specialist agents inside a Docker sandbox, lets them probe the target with real tools, and reports the vulnerabilities they find. It runs from the terminal with a model API key, and it is the submission for this term's project course. STREX is a rebranded and adapted fork of the open-source strix engine (Apache-2.0): the scanning engine, agents and tools come from that project, the package, command and interface text are renamed, and the telemetry code and the managed-cloud client are removed.",
-      techStack: [
-        "Python package, installed and run from the terminal",
-        "Docker sandbox for every action",
-        "An LLM API key with the model chosen at run time",
-        "OpenGrep rules for the static checks",
-      ],
-      features: [
-        "Specialist agents: separate agents for different classes of test, coordinated by a runner.",
-        "Sandboxed probing: the agent's actions happen inside a Docker container, not on the host.",
-        "Findings: reported with severity and enough detail to reproduce.",
-        "Flexible targets: a URL, domain, IP, repository or API specification.",
-      ],
-      architecture:
-        "A Python package with an agent factory, an execution runner, a session store and a Docker image carrying the tools. The command line takes the model and key, starts the container and streams the agents' output. The suite repo wraps the same engine behind a dashboard.",
     },
   },
   {
