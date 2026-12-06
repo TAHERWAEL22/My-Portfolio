@@ -1,5 +1,16 @@
 import React from "react";
-import { BrainCircuit, ShieldCheck, ShoppingCart, Mic, Cpu } from "lucide-react";
+import {
+  BrainCircuit,
+  ShieldCheck,
+  ShoppingCart,
+  Mic,
+  Cpu,
+  Terminal,
+  Lock,
+  Calculator,
+  Globe,
+  Heart,
+} from "lucide-react";
 
 export interface Project {
   id: string;
@@ -26,182 +37,274 @@ export const projects: Project[] = [
     id: "aria",
     title: "ARIA - AI Gym Coach",
     image: "/aria-dashboard.png",
-    description: "An intelligent fitness companion powered by Gemini 2.0 Flash, featuring real-time workout planning and nutrition advice.",
-    tags: ["AI", "Gemini 2.0 Flash", "Next.js 14", "Vercel"],
+    description:
+      "An AI fitness coach. You set a goal and it writes a workout plan, breaks down calories and macros, and keeps a chat that remembers the conversation. A Flask app on Vercel with a static front end and Google's Gemini API doing the coaching.",
+    tags: ["AI", "Gemini API", "Python", "Flask", "Vercel"],
     icon: BrainCircuit,
     color: "border-cyber-orange/50",
     link: "https://ai-gym-coach-v2.vercel.app/",
-    github: "https://github.com/TAHERWAEL22",
+    github: "",
     documentation: {
-      summary: "ARIA is a flagship AI fitness companion designed to transcend generic advice by acting as a real-time, personalized coach. Powered by Gemini 2.0 Flash, it provides a 24/7 interactive experience that adapts to the user's progress, offering sophisticated workout generation and macro analysis where artificial intelligence meets physical excellence.",
+      summary:
+        "ARIA is an AI fitness coach. A visitor sets a goal and gets a workout plan, a nutrition breakdown and a chat that keeps the thread of the conversation. It is a small Flask service deployed as a Python serverless function on Vercel, with a static HTML, CSS and JavaScript front end served from the same function, and Google's Gemini API doing the coaching. The API key lives only in the server environment.",
       techStack: [
-        "Next.js 14 for high-performance frontend",
-        "Google AI Studio (Gemini 2.0 Flash) API",
-        "Vercel for optimized edge deployment",
-        "Framer Motion for futuristic animations",
-        "Secure Environment Variable management"
+        "Python and Flask, deployed as a Vercel serverless function",
+        "Static front end in HTML, CSS and JavaScript, no build step",
+        "Google Gemini API (models/gemini-flash-latest by default)",
+        "SQLite for local state",
+        "Vercel",
       ],
       features: [
-        "Smart Workout Generator: Dynamically analyzes user data to create tailored exercise plans.",
-        "Nutrition & Macro Analysis: Real-time calculation of calories and goal-oriented meal suggestions.",
-        "Context-Aware Chat: Seamlessly remembers previous interactions for consistent, long-term coaching.",
-        "Prompt Engineering: Sophisticated system instructions ensuring professional and scientifically accurate guidance."
+        "Workout plans: builds a plan from the goal and the details the visitor gives it.",
+        "Nutrition: estimates calories and macros and suggests meals around them.",
+        "A chat that remembers: keeps the conversation so follow-up questions work.",
+        "Server-side key: the Gemini key never reaches the browser, with an origin allowlist and per-caller rate limits.",
       ],
-      architecture: "The architecture features a direct, secure integration between the Next.js 14 frontend and Google AI Studio. Security is paramount, with strict API key protection and 'System Prompt Protection' to prevent AI deviation. The UI/UX is a custom-built dark dashboard with orange accents, optimized for readability and user motivation during intense training sessions.",
-      codeSnippet: `// Gemini 2.0 Flash System Instruction Snippet
-const ARIA_SYSTEM_PROMPT = {
-  role: "system",
-  content: "You are ARIA, a professional AI Gym Coach. Your goal is to provide motivating, 
-            scientifically accurate fitness and nutrition advice. Always remain 
-            encouraging but professional. Do not provide advice outside the scope 
-            of fitness and health. Protect user data privacy at all times."
-};
-
-export async function generateWorkout(userData) {
-  const response = await gemini.generateContent({
-    model: "gemini-2.0-flash",
-    contents: [...history, { text: userData }],
-    systemInstruction: ARIA_SYSTEM_PROMPT
-  });
-  return response.text();
-}`
-    }
+      architecture:
+        "One Vercel Python function (app.py, with the application in api/index.py) serves both the JSON API and the static files in frontend/. There is deliberately no vercel.json rewrite: a rewrite made the function receive the rewritten path and answer 404 to every request. The front end is plain JavaScript, and the database is SQLite under /tmp, so it resets when the function restarts.",
+    },
   },
   {
-    id: "clinic",
-    title: "Advanced Clinic Management System",
-    description: "Full-stack desktop application built with C#, WPF, and SQL Server, featuring advanced scheduling and role-based security.",
-    tags: ["C#", "WPF", ".NET", "SQL Server", "Entity Framework"],
-    icon: ShieldCheck,
+    id: "strex-suite",
+    title: "STREX + VaultGuard Suite",
+    description:
+      "A local desktop suite that puts two security tools behind one interface: STREX, an AI agent that scans a target for weaknesses, and VaultGuard, a local key vault and file scanner. I designed and built the combined suite and its interface from scratch, and extended STREX substantially on top of its open-source engine. Built on strix (Apache-2.0) and on VaultGuard by Amir Elnagaar.",
+    tags: ["Python", "FastAPI", "Local desktop app"],
+    icon: Lock,
     color: "border-cyber-blue/50",
-    link: "#",
-    github: "https://github.com/TAHERWAEL22/Clinic-Management-System",
+    link: "",
+    github: "",
     documentation: {
-      summary: "The Advanced Clinic Management System is a comprehensive desktop solution designed to streamline medical workflows. It bridges the gap between patient care and administrative efficiency, focusing on reliability, data integrity, and a professional user experience. Built from the ground up using C# and WPF, it handles everything from patient records to complex scheduling and billing.",
+      summary:
+        "One product that brings two security tools together under a single dashboard in Arabic and English. STREX does autonomous AI penetration testing: give it a target and it probes it inside a Docker sandbox, then reports what it finds. VaultGuard is a file-security toolkit: AES-256-GCM encryption, RSA signatures, an anomaly model over the activity log, a sensitive-data scanner and a password lab. I designed and built the combined suite and its interface from scratch, and extended STREX substantially on top of its open-source engine. Built on strix (Apache-2.0) and on VaultGuard by Amir Elnagaar.",
       techStack: [
-        "C# / .NET for robust business logic",
-        "WPF (Windows Presentation Foundation) for a modern UI",
-        "MS SQL Server for enterprise-grade data storage",
-        "Entity Framework for efficient ORM and data mapping",
-        "Clean Architecture & OOP Principles"
+        "Python with FastAPI, bound to 127.0.0.1 only",
+        "A local desktop app served at http://127.0.0.1:8787",
+        "Docker for the STREX scanning sandbox",
+        "A configured LLM for the STREX scanning part",
+        "Built on strix (Apache-2.0) and on VaultGuard by Amir Elnagaar",
       ],
       features: [
-        "Patient Management: Full CRUD operations with advanced search and filtering for high-volume records.",
-        "Appointment Scheduling: Dynamic booking engine designed to prevent double-booking and optimize doctor availability.",
-        "Medical Records & Billing: Secure handling of prescriptions and automated invoice generation with tax calculations.",
-        "Authentication & Security: Role-based access control (RBAC) leveraging my Cybersecurity background to ensure absolute data privacy."
+        "Dashboard: a security score, operation counters, findings by severity and one merged activity feed for both tools.",
+        "Encrypt and decrypt: AES-256-GCM with PBKDF2 at 600k iterations.",
+        "Sign and verify: RSA-2048 PSS key pairs for signing files and checking them.",
+        "Sensitive data scan: emails, card numbers (Luhn), Egyptian national IDs, phone numbers and leaked secrets.",
+        "AI Security Center: an Isolation Forest model flags suspicious windows in the activity log, such as repeated failed decryptions.",
+        "STREX scans: launch a scan, watch the live console, and browse history, findings and full reports.",
+        "Accessibility: Arabic RTL and English, keyboard navigation, ARIA labels, high-contrast and large-text modes.",
       ],
-      architecture: "The system follows a strict Layered Architecture to maintain a separation of concerns. The Business Logic Layer (BLL) is implemented in C# using SOLID principles, while the Data Access Layer (DAL) utilizes Entity Framework to communicate with MS SQL Server. I optimized the database schema with appropriate indexing to ensure lightning-fast query performance even as the patient database grows.",
-      codeSnippet: `// C# Secure Authentication Logic
-public class AuthManager {
-    public User Authenticate(string username, string password) {
-        using (var db = new ClinicDbContext()) {
-            var user = db.Users
-                .Include(u => u.Role)
-                .FirstOrDefault(u => u.Username == username);
-                
-            if (user != null && VerifyHash(password, user.PasswordHash)) {
-                // Implementing RBAC based on security principles
-                SecurityContext.CurrentPrincipal = new ClinicPrincipal(user);
-                return user;
-            }
-            return null;
-        }
-    }
-}`
-    }
+      architecture:
+        "A FastAPI application that runs on the machine it is installed on and listens on 127.0.0.1 only, so there is nothing to open from the internet. Files, keys and scan history stay under data/ on that machine. The STREX part shells out to the STREX engine inside Docker; everything VaultGuard does works without Docker or a model key. Both original repositories stay unchanged; this is the combined product.",
+    },
+  },
+  {
+    id: "strex",
+    title: "STREX - AI security agent",
+    description:
+      "An autonomous penetration-testing agent. Give it a target - a URL, domain, IP, repository or API spec - and it runs specialist agents inside a Docker sandbox, then reports the vulnerabilities they find. Built on the open-source strix engine (Apache-2.0) and extended.",
+    tags: ["Python", "Docker", "LLM APIs", "Security"],
+    icon: Terminal,
+    color: "border-cyber-orange/50",
+    link: "",
+    github: "",
+    documentation: {
+      summary:
+        "STREX is an autonomous penetration-testing agent. Given a target, it runs a team of specialist agents inside a Docker sandbox, lets them probe the target with real tools, and reports the vulnerabilities they find. It runs from the terminal with a model API key, and it is the submission for this term's project course. Built on the open-source strix engine (Apache-2.0), which Taher extended.",
+      techStack: [
+        "Python package, installed and run from the terminal",
+        "Docker sandbox for every action",
+        "An LLM API key with the model chosen at run time",
+        "OpenGrep rules for the static checks",
+      ],
+      features: [
+        "Specialist agents: separate agents for different classes of test, coordinated by a runner.",
+        "Sandboxed probing: the agent's actions happen inside a Docker container, not on the host.",
+        "Findings: reported with severity and enough detail to reproduce.",
+        "Flexible targets: a URL, domain, IP, repository or API specification.",
+      ],
+      architecture:
+        "A Python package with an agent factory, an execution runner, a session store and a Docker image carrying the tools. The command line takes the model and key, starts the container and streams the agents' output. The suite repo wraps the same engine behind a dashboard.",
+    },
+  },
+  {
+    id: "sanad",
+    title: "Sanad (سند)",
+    description:
+      "An assistance platform for people with disabilities: someone posts a request for help, and a nearby volunteer, or a doctor such as a physiotherapist or speech therapist, accepts it. A Flutter app, a FastAPI and PostgreSQL backend, and a Next.js admin dashboard, in Arabic and English. Credited to Team Sanad.",
+    tags: ["Flutter", "FastAPI", "PostgreSQL", "Next.js", "Firebase"],
+    icon: Mic,
+    color: "border-cyber-orange/50",
+    link: "",
+    github: "",
+    documentation: {
+      summary:
+        "Sanad is an assistance platform for people with disabilities, built with a team and credited to Team Sanad. Someone who needs help posts a request; a nearby volunteer, or a doctor with a specialty such as physiotherapy or speech therapy, accepts it, talks to them, and is rated afterwards. It is three pieces: a Flutter app for Android and the web, a FastAPI and PostgreSQL backend, and a Next.js admin dashboard.",
+      techStack: [
+        "Flutter (Dart) for the Android and web app",
+        "FastAPI with PostgreSQL for the API",
+        "Next.js 15 for the admin dashboard",
+        "Firebase Cloud Messaging for push, off by default",
+        "Docker Compose for local PostgreSQL",
+      ],
+      features: [
+        "Four account types: individual, volunteer, doctor and admin, each with its own screens.",
+        "Voice-first: requests can be spoken, and a blind-user mode reads the screen aloud with large, high-contrast text.",
+        "Arabic and English: the whole app switches language with one tap.",
+        "The request flow: post, accept, chat, an optional recorded voice call, then rate the helper.",
+        "Admin review: the dashboard checks registration documents, approves or rejects accounts, and tracks reports.",
+      ],
+      architecture:
+        "Three parts share one API: the Flutter client, the FastAPI service and the Next.js admin app. The backend refuses to start without a real SECRET_KEY, a super-admin password of at least 12 characters and an explicit origin allowlist. The single super admin is defined in environment variables rather than the database, and the app never creates admin accounts.",
+    },
   },
   {
     id: "helal",
     title: "Helal Store",
-    description: "A comprehensive enterprise-level e-commerce platform featuring real-time analytics, secure inventory management, and a high-performance shopping experience.",
-    tags: ["Next.js 14", "Supabase", "Tailwind CSS", "Shadcn/ui"],
+    description:
+      "An e-commerce platform on Next.js 14 and Supabase: product search and filtering, a cart and checkout, and a private admin dashboard with live order alerts, stock tracking and sales figures. Products load in bulk from Excel or CSV with Arabic or English headers. Experimental, not deployed publicly.",
+    tags: ["Next.js 14", "Supabase", "TypeScript", "Tailwind CSS"],
     icon: ShoppingCart,
     color: "border-cyber-blue/50",
-    link: "https://helal-store.vercel.app",
-    github: "https://github.com/TAHERWAEL22",
+    link: "",
+    github: "https://github.com/TAHERWAEL22/HELAL-STORE",
     documentation: {
-      summary: "Helal Store is a high-performance, full-stack E-commerce platform designed for a seamless shopping experience and robust administrative control. The goal was to create a lightning-fast marketplace that handles high traffic and complex inventory without lag, following a 'Modern Merchant' approach that integrates premium aesthetics with data-driven management.",
+      summary:
+        "Helal Store is an e-commerce platform: a storefront with search and filtering, a cart and checkout, and a private admin dashboard. New orders appear in the dashboard immediately with a visual and a sound alert and move through pending, preparing, shipped and delivered. Products can be loaded in bulk from Excel or CSV, with Arabic or English column headers mapped automatically. It is experimental and not deployed publicly.",
       techStack: [
-        "Next.js 14+ (App Router) for SSR & Performance",
-        "Supabase (PostgreSQL) for Real-time Data",
-        "Tailwind CSS & Shadcn/ui for Premium UI",
-        "Efficient State Management for Cart & Sessions",
-        "Next.js Image Optimization for SEO & Speed"
+        "Next.js 14 App Router",
+        "Supabase for PostgreSQL, auth and realtime",
+        "TypeScript and Tailwind CSS",
+        "Twilio for order messages",
+        "SQL migrations checked into the repo",
       ],
       features: [
-        "Dynamic Product Engine: Advanced filtering, categorization, and search optimization for large inventories.",
-        "Secure Checkout Flow: Integrated payment processing logic with real-time order confirmation.",
-        "Admin Dashboard (The Brain): Private management suite for tracking sales analytics and inventory updates.",
-        "Image Optimization: Ultra-fast loading speeds using Next.js Image component for a premium feel."
+        "Real-time orders: a new order shows up in the dashboard at once, with a sound alert.",
+        "Inventory: initial stock, current stock and sold quantities tracked per product.",
+        "Bulk upload: Excel or CSV import that cleans prices and maps Arabic or English headers.",
+        "A separate admin area: orders, stock and sales figures behind a sign-in.",
       ],
-      architecture: "The architecture leverages Next.js 14's Server Components for optimal SEO and performance. Supabase Row-Level Security (RLS) ensures that user data and orders are protected at the database level. The system is built for extreme scalability, supporting thousands of products and concurrent users while maintaining high Lighthouse scores through efficient data fetching and code splitting.",
-      codeSnippet: `// Next.js Server Action for Secure Order Processing
-export async function processOrder(cartItems: CartItem[]) {
-  const { data: user } = await supabase.auth.getUser();
-  if (!user) throw new Error("Unauthorized");
-
-  const total = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-
-  const { data: order, error } = await supabase
-    .from('orders')
-    .insert({
-      user_id: user.id,
-      total_amount: total,
-      status: 'pending',
-      items: cartItems
-    })
-    .select()
-    .single();
-
-  return { order, error };
-}`
-    }
+      architecture:
+        "Next.js App Router with Supabase as the database, auth and realtime layer. SQL migrations in the repo define products, orders and the row-level policies that protect them. The admin dashboard is a separate signed-in surface from the storefront. The Supabase project is paused, so the store is not publicly reachable.",
+    },
   },
   {
-    id: "sanad",
-    title: "Sanad App",
-    description: "An AI-powered service management platform designed to handle complex requests with integrated AI audio features and a streamlined service workflow.",
-    tags: ["Flutter", "Firebase", "Gemini AI", "Accessibility"],
-    icon: Mic,
-    color: "border-cyber-orange/50",
-    link: "https://sanad-app.vercel.app",
-    github: "https://github.com/TAHERWAEL22",
+    id: "clinic",
+    title: "Advanced Clinic Management System",
+    description:
+      "A Windows desktop app for a small clinic: patient records, doctors, appointments with a reschedule window, a dashboard and a monthly earnings report. WPF on .NET 8 with Entity Framework Core over a local SQLite database.",
+    tags: ["C#", "WPF", ".NET 8", "Entity Framework Core", "SQLite"],
+    icon: ShieldCheck,
+    color: "border-cyber-blue/50",
+    link: "",
+    github: "",
     documentation: {
-      summary: "Sanad is a humanitarian accessibility platform designed to bridge the gap between people with disabilities (Recipients) and volunteers. Our mission is to provide immediate, reliable help for daily tasks through a real-time, AI-powered matching system. We envision a world where assistance is just a voice command away, leveraging AI to create seamless human-to-human connections.",
-      techStack: ["Flutter", "Dart", "Firebase", "Google Gemini API"],
-      features: [
-        "Smart Matching System: Proximity-based algorithm connecting users with nearby volunteers based on specific needs.",
-        "AI Voice Interface: Hands-free request system using Gemini API for natural language understanding.",
-        "Dual-Role Interface: Seamlessly switch between Volunteer and Recipient modes with verified profiles.",
-        "Emergency Protocol: One-tap SOS feature for critical assistance with high-priority matching."
+      summary:
+        "A Windows desktop application for a small clinic: patient records, doctors and their patients, appointments with a reschedule window, a dashboard home screen and a monthly earnings report. Everything lives in one local SQLite file, so the clinic can run it on a single PC without a server.",
+      techStack: [
+        "C# and WPF (XAML) on .NET 8",
+        "Entity Framework Core",
+        "SQLite",
+        "appsettings.json for the connection string",
       ],
-      architecture: "Built using Clean Architecture principles in Flutter for maximum scalability and maintainability. The technical ecosystem utilizes Firebase for real-time data synchronization and secure authentication. Communication is protected via encrypted channels and Row-Level Security (RLS) to ensure absolute user privacy. The AI layer integrates Google Gemini API to process voice commands and automate the service workflow.",
-      codeSnippet: `// AI Matching Logic Snippet
-class MatchingEngine {
-  Future<Volunteer?> findOptimalMatch(Recipient recipient, List<Volunteer> volunteers) async {
-    final intent = await GeminiAPI.processVoiceRequest(recipient.audioRequest);
-    
-    return volunteers
-      .where((v) => v.isAvailable && v.skills.contains(intent.category))
-      .map((v) => {
-        'volunteer': v,
-        'score': calculateScore(recipient.location, v.location, v.rating)
-      })
-      .orderBy('score')
-      .first?.volunteer;
-  }
-}`
-    }
+      features: [
+        "Patients: add, edit and browse patient records with full details.",
+        "Doctors: manage doctors and assign patients to them.",
+        "Appointments: book and reschedule, with a reschedule window.",
+        "Earnings: a monthly report and a dashboard home view.",
+      ],
+      architecture:
+        "A single WPF application over Entity Framework Core and SQLite. The database file is created on first run in the app's working directory, and the connection string in appsettings.json moves it. There is no server component, so the data stays on the machine it runs on.",
+    },
+  },
+  {
+    id: "portfolio",
+    title: "This portfolio site",
+    description:
+      "The site you are reading: a Next.js 14 single page with animated project pages, and a chat assistant that answers visitor questions from one knowledge file in the repo. The Gemini key stays on the server, with rate limits on the endpoint.",
+    tags: ["Next.js 14", "TypeScript", "Tailwind CSS", "Gemini API", "Vercel"],
+    icon: Globe,
+    color: "border-cyber-orange/50",
+    link: "https://my-portfolio-phi-seven-74.vercel.app/",
+    github: "https://github.com/TAHERWAEL22/My-Portfolio",
+    documentation: {
+      summary:
+        "This site. A single-page portfolio in Next.js with a case-study page for each project, and a chat assistant that answers visitor questions about Taher. The assistant reads from one knowledge file in the repo, so it can only say what is written there, and the Gemini key stays in the server environment.",
+      techStack: [
+        "Next.js 14 App Router with TypeScript",
+        "Tailwind CSS and Framer Motion",
+        "Gemini API through a server route",
+        "Vercel",
+      ],
+      features: [
+        "Case-study pages: every card opens a page with the stack, the features and how the thing is put together.",
+        "Assistant: answers in English or Egyptian Arabic, from the knowledge file only.",
+        "Server-side key: the Gemini key never reaches the browser.",
+        "Guardrails: 8 questions per visitor per 10 minutes and 700-character messages.",
+      ],
+      architecture:
+        "App Router pages plus one server route (app/api/chat) that builds the system prompt from src/lib/assistant-knowledge.ts, rate limits per caller and calls Gemini. Deployed on Vercel, with security headers set in vercel.json.",
+    },
+  },
+  {
+    id: "accounting-office",
+    title: "Accounting office system",
+    description:
+      "An office system built for his family's accounting office, مكتب محاسبة وائل طاهر: clients with their fixed monthly amounts, a monthly statement for every client in one action, receipts with camera capture, and automatic backups. One office PC runs it; the other machines and phones open it over the office Wi-Fi.",
+    tags: ["Node.js", "JavaScript", "SQLite"],
+    icon: Calculator,
+    color: "border-gray-500/50",
+    link: "",
+    github: "",
+    documentation: {
+      summary:
+        "An office system for his family's accounting office, مكتب محاسبة وائل طاهر. It keeps clients with their fixed monthly amounts, issues the month's statement for every client at once, records receipts (a paper receipt can be photographed with a phone camera) and backs the data up automatically. It runs as a small Node server on one office PC; the other machines and phones open it over the office Wi-Fi.",
+      techStack: [
+        "Node.js with no external libraries",
+        "SQLite database file",
+        "Plain HTML, CSS and JavaScript front end",
+        "An optional Cloudflare Tunnel for access from outside the office",
+      ],
+      features: [
+        "Clients and monthly amounts: a client list with fixed monthly figures, importable from CSV.",
+        "Monthly statements: one action issues the month's statement for every client.",
+        "Receipts: record a receipt and photograph the paper copy from a phone on the same network.",
+        "Backups: an automatic backup on every start, keeping the last 30.",
+      ],
+      architecture:
+        "One Node process (server.js) with no dependencies serves the interface and keeps everything under data/: the SQLite database, uploaded files and backups. A password set in settings is required before the system accepts a connection from outside the office network. It records and prints; the official tax invoices are still issued through the Egyptian Tax Authority system, not here.",
+    },
+  },
+  {
+    id: "wedding-invitation",
+    title: "Wedding invitation site",
+    description:
+      "An interactive wedding invitation built as commissioned work for a couple: one animated Arabic page with their details and music, in plain HTML, CSS and JavaScript, deployed as a static site on Vercel.",
+    tags: ["HTML", "CSS", "JavaScript", "Vercel"],
+    icon: Heart,
+    color: "border-gray-500/50",
+    link: "https://ziad-and-amani-wedding.vercel.app/",
+    github: "https://github.com/TAHERWAEL22/ziad-and-amani-wedding",
+    documentation: {
+      summary:
+        "A wedding invitation page built as commissioned work for a couple. One animated Arabic page carries the invitation, their details and the music, in plain HTML, CSS and JavaScript, and it is deployed as a static site on Vercel so the couple can send a link to their guests.",
+      techStack: ["HTML", "CSS", "JavaScript", "Vercel static hosting"],
+      features: [
+        "One page: the invitation, the couple's details and the music on a single scrolling page.",
+        "Made to be shared: a link the couple can send to guests.",
+      ],
+      architecture:
+        "A single HTML file with an mp3 beside it and a vercel.json for hosting. No build step and no server: Vercel serves the file as it is.",
+    },
   },
   {
     id: "hardware-alu",
     title: "Hardware ALU",
-    description: "Digital logic design project implementing a 16-bit Arithmetic Logic Unit with optimized gate performance.",
+    description:
+      "A 16-bit arithmetic logic unit written in VHDL for a digital logic design course.",
     tags: ["Hardware", "VHDL", "Digital Logic"],
     icon: Cpu,
     color: "border-gray-500/50",
-    link: "https://github.com/TAHERWAEL22",
-    github: "https://github.com/TAHERWAEL22",
+    link: "",
+    github: "",
   },
 ];
