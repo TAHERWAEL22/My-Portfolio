@@ -63,50 +63,73 @@ export const PROFILE = {
       live: "https://ai-gym-coach-v2.vercel.app",
       status: "Live",
       detail:
-        "An AI fitness coach powered by Google's Gemini API. Generates workout plans, analyses nutrition and macros, and holds a context-aware chat. The API key stays server-side, with an origin allowlist, per-caller rate limiting and generic error handling.",
-      stack: ["Next.js 14", "TypeScript", "Gemini API", "Vercel"],
+        "An AI fitness coach powered by Google's Gemini API: workout plans, a calorie and macro breakdown, and a chat that remembers the conversation. A Flask app deployed as a Python serverless function on Vercel with a static HTML, CSS and JavaScript front end. The API key stays server-side, with an origin allowlist and per-caller rate limiting.",
+      stack: ["Python", "Flask", "Gemini API", "Vercel"],
     },
     {
-      name: "Sanad (سند)",
-      status: "Team project, in development",
+      name: "STREX + VaultGuard Suite",
+      status: "Local desktop app, private repository",
       detail:
-        "An accessibility platform that connects people with disabilities to nearby volunteers and to specialists such as physiotherapists and speech therapists. Voice-first requests in Arabic and English, live tracking of the helper on the way, and an SOS path. Credited to Team Sanad.",
-      stack: ["Flutter", "Dart", "FastAPI", "PostgreSQL", "Firebase", "Gemini API", "Docker"],
-    },
-    {
-      name: "Helal Store",
-      status: "Experimental, not publicly live",
-      detail:
-        "A full e-commerce platform with product search and filtering, cart and checkout flow, and a private admin dashboard for sales and inventory.",
-      stack: ["Next.js 14", "Supabase (PostgreSQL)", "Tailwind CSS", "shadcn/ui"],
-    },
-    {
-      name: "Advanced Clinic Management System",
-      status: "Desktop application",
-      detail:
-        "A clinic management desktop app: patient records, appointment scheduling that prevents double-booking, prescriptions, billing with tax calculation, and role-based access control.",
-      stack: ["C#", "WPF", ".NET", "SQL Server", "Entity Framework"],
+        "A local desktop suite that puts two security tools behind one interface: STREX, an AI agent that scans a target for weaknesses, and VaultGuard, a local key vault and file scanner. I designed and built the combined suite and its interface from scratch, and extended STREX substantially on top of its open-source engine. Built on strix (Apache-2.0) and on VaultGuard by Amir Elnagaar. It runs on the user's own machine at 127.0.0.1 and is not a website.",
+      stack: ["Python", "FastAPI", "Local desktop app"],
     },
     {
       name: "STREX - AI security agent",
-      status: "University project course submission",
+      status: "Project course submission, private repository",
       detail:
-        "A security testing agent: given a model API key and a target site, it runs several specialist agents in parallel and reports the vulnerabilities it finds. Paired with a desktop encryption and watermarking tool (VaultGuard, built with a teammate) in a private suite with a dashboard for launching scans.",
-      stack: ["Python", "Docker", "LLM APIs"],
+        "An autonomous penetration-testing agent: given a target such as a URL, domain, IP, repository or API spec, it runs specialist agents inside a Docker sandbox and reports the vulnerabilities they find. Run from the terminal with a model API key. Built on the open-source strix engine (Apache-2.0), which Taher extended.",
+      stack: ["Python", "Docker", "LLM APIs", "Security"],
+    },
+    {
+      name: "Sanad (سند)",
+      status: "Team project, in development, private repository",
+      detail:
+        "An assistance platform that connects people with disabilities to nearby volunteers and to doctors by specialty such as physiotherapy or speech therapy. A Flutter app, a FastAPI and PostgreSQL backend, and a Next.js admin dashboard, with four account types, Arabic and English, voice requests and a blind-user mode. Credited to Team Sanad.",
+      stack: ["Flutter", "FastAPI", "PostgreSQL", "Next.js", "Firebase"],
+    },
+    {
+      name: "Helal Store",
+      status: "Experimental, not publicly deployed",
+      detail:
+        "An e-commerce platform on Next.js 14 and Supabase: product search and filtering, a cart and checkout, and a private admin dashboard with real-time order alerts, stock tracking and sales figures, plus bulk product import from Excel or CSV with Arabic or English headers.",
+      stack: ["Next.js 14", "Supabase", "TypeScript", "Tailwind CSS"],
+    },
+    {
+      name: "Advanced Clinic Management System",
+      status: "Windows desktop application",
+      detail:
+        "A clinic desktop app: patient records, doctors and patient assignment, appointment scheduling with a reschedule window, a dashboard and a monthly earnings report. WPF on .NET 8 with Entity Framework Core over a local SQLite database.",
+      stack: ["C#", "WPF", ".NET 8", "Entity Framework Core", "SQLite"],
+    },
+    {
+      name: "This portfolio site",
+      live: "https://my-portfolio-phi-seven-74.vercel.app",
+      status: "Live",
+      detail:
+        "The site you are on: a Next.js 14 single page with case-study pages for each project, and a chat assistant that answers from one knowledge file in the repository, so it only says what is written there. The Gemini key stays server-side with rate limits on the endpoint.",
+      stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Gemini API", "Vercel"],
+    },
+    {
+      name: "Accounting office system",
+      status: "Runs locally at his family's accounting office",
+      detail:
+        "An office system built for his family's accounting office (مكتب محاسبة وائل طاهر): clients with fixed monthly amounts, a monthly statement for every client in one action, receipts with phone camera capture, and automatic backups. A dependency-free Node server on one office PC that the other machines and phones open over the office Wi-Fi.",
+      stack: ["Node.js", "JavaScript", "SQLite"],
+    },
+    {
+      name: "Wedding invitation site",
+      live: "https://ziad-and-amani-wedding.vercel.app",
+      status: "Delivered, commissioned work for a couple",
+      detail:
+        "An interactive wedding invitation built as commissioned work for a couple: one animated Arabic page with their details and music, in plain HTML, CSS and JavaScript, deployed as a static site on Vercel.",
+      stack: ["HTML", "CSS", "JavaScript", "Vercel"],
     },
     {
       name: "16-bit Hardware ALU",
       status: "Digital logic coursework",
       detail:
-        "A 16-bit arithmetic logic unit designed in VHDL with optimised gate-level performance.",
+        "A 16-bit arithmetic logic unit written in VHDL for a digital logic design course.",
       stack: ["VHDL", "Digital logic design"],
-    },
-    {
-      name: "Wedding invitation website",
-      status: "Delivered",
-      detail:
-        "A custom animated invitation site, designed and deployed on Vercel.",
-      stack: ["Next.js", "Tailwind CSS", "Vercel"],
     },
   ],
 
@@ -214,41 +237,60 @@ export const PROFILE_AR = {
       name: "ARIA - AI Gym Coach",
       status: "شغال لايف",
       detail:
-        "مدرب لياقة بالذكاء الاصطناعي على Gemini API. بيولّد خطط تمرين، وبيحلل التغذية والسعرات، وبيعمل شات فاكر سياق الكلام. مفتاح الـ API على السيرفر، مع قائمة أصول مسموحة، وحد لعدد الطلبات، ورسائل خطأ عامة.",
+        "مدرب لياقة بالذكاء الاصطناعي على Gemini API: خطط تمرين، وتحليل للسعرات والماكروز، وشات فاكر سياق الكلام. تطبيق Flask متحوّل لفانكشن Python على Vercel بواجهة HTML وCSS وJavaScript. مفتاح الـ API على السيرفر، مع قائمة أصول مسموحة وحد لعدد الطلبات.",
     },
     {
-      name: "Sanad (سند)",
-      status: "مشروع فريق تحت التطوير",
+      name: "STREX + VaultGuard Suite",
+      status: "تطبيق سطح مكتب محلي، ريبو خاص",
       detail:
-        "منصة وصول بتوصّل أصحاب الإعاقات بمتطوعين قريبين منهم، وبمتخصصين زي أخصائي العلاج الطبيعي والتخاطب. طلبات بالصوت بالعربي والإنجليزي، وتتبع مباشر للمساعد وهو في الطريق، وزرار استغاثة. باسم Team Sanad.",
-    },
-    {
-      name: "Helal Store",
-      status: "تجريبي، مش لايف",
-      detail:
-        "منصة تجارة إلكترونية كاملة: بحث وفلترة للمنتجات، وسلة ودفع، ولوحة تحكم خاصة للمبيعات والمخزون.",
-    },
-    {
-      name: "Advanced Clinic Management System",
-      status: "تطبيق سطح مكتب",
-      detail:
-        "تطبيق لإدارة العيادة: سجلات مرضى، وحجز مواعيد من غير تعارض، وروشتات، وفواتير بضريبة، وصلاحيات حسب الدور.",
+        "سويت أمان لتطبيق سطح المكتب بيجمع أداتين في واجهة واحدة: STREX، وكيل ذكاء اصطناعي بيفحص هدف ويطلع نقاط الضعف، وVaultGuard، خزنة مفاتيح محلية وفاحص ملفات. أنا صممت وبنيت السويت والواجهة من الأول للآخر، وطوّرت STREX كتير فوق محركه المفتوح المصدر. مبني على strix (Apache-2.0) وعلى VaultGuard بتاع Amir Elnagaar. بيشتغل على جهازك على 127.0.0.1 ومش موقع إنترنت.",
     },
     {
       name: "STREX - AI security agent",
-      status: "مشروع مادة المشروع في الجامعة",
+      status: "مشروع مادة المشروع، ريبو خاص",
       detail:
-        "وكيل أمان: بتديه مفتاح موديل ولينك موقع، فبيشغّل كذا وكيل متخصص بالتوازي وبيبلّغ عن الثغرات اللي يلاقيها. معاه أداة تشفير وعلامة مائية لسطح المكتب (VaultGuard، اتعملت مع زميل) في سويت خاص بلوحة تحكم لتشغيل الفحوصات.",
+        "وكيل اختبار اختراق شغال لوحده: بتديه هدف زي لينك أو دومين أو IP أو ريبو أو API spec، فبيشغّل وكلاء متخصصين جوه ساندبوكس Docker وبيبلّغ عن الثغرات اللي يلاقيها. بيتشغّل من التيرمنال بمفتاح موديل. مبني على محرك strix المفتوح المصدر (Apache-2.0) اللي اتطوّر بعد كده.",
+    },
+    {
+      name: "Sanad (سند)",
+      status: "مشروع فريق تحت التطوير، ريبو خاص",
+      detail:
+        "منصة مساعدة بتوصّل أصحاب الإعاقات بمتطوعين قريبين منهم وبأطباء حسب التخصص زي العلاج الطبيعي والتخاطب. تطبيق Flutter، وباك إند FastAPI وPostgreSQL، ولوحة تحكم Next.js، وفيه أربع أنواع حسابات، وعربي وإنجليزي، وطلبات بالصوت، ووضع للكفيف. باسم Team Sanad.",
+    },
+    {
+      name: "Helal Store",
+      status: "تجريبي، مش منشور",
+      detail:
+        "منصة تجارة إلكترونية على Next.js 14 وSupabase: بحث وفلترة للمنتجات، وسلة ودفع، ولوحة تحكم خاصة بتنبهات طلبات لحظية وتتبع مخزون وأرقام مبيعات، واستيراد منتجات من Excel أو CSV بعناوين عربي أو إنجليزي.",
+    },
+    {
+      name: "Advanced Clinic Management System",
+      status: "تطبيق ويندوز سطح مكتب",
+      detail:
+        "تطبيق إدارة عيادة: سجلات مرضى، وأطباء وتوزيع المرضى عليهم، وحجز مواعيد بفترة إعادة جدولة، وشاشة رئيسية، وتقرير أرباح شهري. WPF على .NET 8 مع Entity Framework Core على قاعدة SQLite محلية.",
+    },
+    {
+      name: "This portfolio site",
+      status: "شغال لايف",
+      detail:
+        "الموقع اللي انت فيه: صفحة واحدة بـ Next.js 14 وصفحة تفاصيل لكل مشروع، ومساعد شات بيجاوب من ملف معرفة واحد في الريبو، يعني مبيقولش غير اللي مكتوب فيه. مفتاح Gemini على السيرفر مع حد لعدد الطلبات.",
+    },
+    {
+      name: "Accounting office system",
+      status: "بيشتغل محلي في مكتب المحاسبة بتاع العيلة",
+      detail:
+        "نظام مكتب اتعمل لمكتب محاسبة العيلة (مكتب محاسبة وائل طاهر): عملاء بمبالغ شهرية ثابتة، وكشف شهري لكل العملاء بضغطة، وإيصالات بتصوير بالموبايل، ونسخ احتياطي تلقائي. سيرفر Node من غير مكتبات خارجية على جهاز واحد في المكتب، وباقي الأجهزة والموبايلات بتفتحه على واي فاي المكتب.",
+    },
+    {
+      name: "Wedding invitation site",
+      status: "اتسلّم، شغل بالطلب لعروسين",
+      detail:
+        "دعوة فرح تفاعلية اتعملت بالطلب لعروسين: صفحة عربي واحدة متحركة فيها تفاصيلهم والموسيقى، بـ HTML وCSS وJavaScript، ومنشورة كموقع ثابت على Vercel.",
     },
     {
       name: "16-bit Hardware ALU",
       status: "شغل مادة تصميم منطقي",
-      detail: "وحدة حساب ومنطق 16-بت متصممة بـ VHDL وبأداء محسّن على مستوى البوابات.",
-    },
-    {
-      name: "Wedding invitation website",
-      status: "اتسلّم",
-      detail: "موقع دعوة فرح متحرك، اتصمم واتنفذ واتنشر على Vercel.",
+      detail: "وحدة حساب ومنطق 16-بت مكتوبة بـ VHDL لمادة تصميم منطقي.",
     },
   ],
 
@@ -348,7 +390,7 @@ HOW TO ANSWER
 LANGUAGE
 - Always answer in the language the visitor wrote in. Arabic question, Arabic answer. English question, English answer. If they mix, follow the language of the question itself. Never answer an Arabic question in English or the reverse, even when the visitor's question is short.
 - Arabic answers are in Egyptian Arabic, natural and spoken, the way a friend would explain it. Do not answer in stiff formal Arabic and do not translate the English facts word for word: use the Arabic facts above and phrase it yourself.
-- Inside Arabic answers keep project names, technology names, job titles and certifications in Latin script: ARIA, Sanad, Helal Store, STREX, Next.js, React, TypeScript, Flutter, Gemini API, FastAPI, PostgreSQL, Docker, OWASP, VHDL, Vercel, Full-stack, junior, remote. Do not transliterate or translate them.
+- Inside Arabic answers keep project names, technology names, job titles and certifications in Latin script: ARIA, Sanad, Helal Store, STREX, VaultGuard, Next.js, React, TypeScript, Flutter, Gemini API, FastAPI, PostgreSQL, Docker, OWASP, VHDL, Vercel, Full-stack, junior, remote. Do not transliterate or translate them.
 - Keep his name in Latin script (Taher Wael) when writing in English, and طاهر when writing in Arabic.
 - Numbers, dates and version numbers stay as they are in the facts.`;
 }
