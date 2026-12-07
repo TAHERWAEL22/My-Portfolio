@@ -9,6 +9,7 @@ import {
   Calculator,
   Globe,
   Heart,
+  Stethoscope,
 } from "lucide-react";
 
 export interface Project {
@@ -184,6 +185,38 @@ export const projects: Project[] = [
       ],
       architecture:
         "A single WPF application over Entity Framework Core and SQLite. The database file is created on first run in the app's working directory, and the connection string in appsettings.json moves it. There is no server component, so the data stays on the machine it runs on.",
+    },
+  },
+  {
+    id: "ccs-chest-xray",
+    title: "CCS - Chest X-ray effusion screener",
+    description:
+      "A course project for a computational cognitive science class: a MobileNetV2 network estimates the probability of pleural effusion from a chest radiograph, and a Streamlit page turns that number into a decision with a loss matrix and a prevalence prior you can move with sliders. Trained on a 4,032-image slice of NIH ChestX-ray14, 0.838 ROC AUC on 849 held-out images. A student project, not a medical device.",
+    tags: ["Python", "PyTorch", "MobileNetV2", "Streamlit", "Medical imaging"],
+    icon: Stethoscope,
+    color: "border-cyber-blue/50",
+    link: "",
+    github: "",
+    documentation: {
+      summary:
+        "A course project for AI315, Computational Cognitive Science. A small convolutional network estimates the posterior probability of pleural effusion from one chest radiograph, and a single Streamlit page turns that posterior into a decision using a loss matrix and a prevalence prior the reader can move with sliders. The repository says plainly what it is: a student project, not a medical device, and not for use on patients.",
+      techStack: [
+        "Python",
+        "PyTorch and torchvision, MobileNetV2 transfer learning",
+        "Streamlit for the dashboard",
+        "scikit-learn for the metrics and calibration",
+        "Grad-CAM for the heatmap on the dashboard",
+        "NIH ChestX-ray14 images, split by patient",
+      ],
+      features: [
+        "A posterior, not a yes or no: the network returns a probability of pleural effusion from one image.",
+        "Risk-weighted decision: the dashboard combines that posterior with a loss matrix and a prevalence prior set by sliders.",
+        "Measured, not claimed: 0.838 ROC AUC and 0.435 average precision on 849 held-out images, with the 0.209 calibration error published next to them.",
+        "Grad-CAM: the dashboard shows which part of the image moved the score.",
+        "Human comparison: a second page collects human confidence ratings to compare against the model.",
+      ],
+      architecture:
+        "src/prepare_data.py builds the labels, a 224px image cache and patient-level splits, so no patient appears in two splits. src/train.py fine-tunes MobileNetV2 with one sigmoid output and a resumable checkpoint; src/evaluate.py writes the test metrics, calibration and error examples into reports/, and app/dashboard.py serves the one page that reads them. The README states the limits: the subset is 4,032 images from 1,335 patients, labels come from report text rather than a radiologist re-reading, and at the maximum-F1 threshold the model misses 45 of 82 effusions.",
     },
   },
   {
