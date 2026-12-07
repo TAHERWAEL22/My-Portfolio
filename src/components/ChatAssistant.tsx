@@ -7,6 +7,131 @@ import { cn } from "@/lib/utils";
 
 type Message = { role: "user" | "assistant"; content: string };
 
+/** Renders the model's light markdown: bold, inline code, bare links, bullets and headings. */
+function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
+  const pattern = /(\*\*[^*\n]+\*\*|`[^`\n]+`|https?:\/\/[^\s<>()]+)/g;
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let index = 0;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index));
+    const token = match[0];
+    if (token.startsWith("**")) {
+      nodes.push(
+        <strong key={`${keyPrefix}-b${index++}`} className="font-semibold text-white">
+          {token.slice(2, -2)}
+        </strong>,
+      );
+    } else if (token.startsWith("`")) {
+      nodes.push(
+        <code key={`${keyPrefix}-c${index++}`} className="rounded bg-black/40 px-1 py-0.5 font-mono text-[0.85em] text-cyber-orange">
+          {token.slice(1, -1)}
+        </code>,
+      );
+    } else {
+      const href = token.replace(/[.,;:]+$/, "");
+      const trailing = token.slice(href.length);
+      nodes.push(
+        <a
+          key={`${keyPrefix}-l${index++}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="break-words text-cyber-orange underline underline-offset-2 hover:text-white"
+        >
+          {href}
+        </a>,
+      );
+      if (trailing) nodes.push(trailing);
+    }
+    lastIndex = match.index + token.length;
+  }
+  if (lastIndex < text.length) nodes.push(text.slice(lastIndex));
+  return nodes;
+}
+
+function Markdown({ text }: { text: string }) {
+  const blocks: React.ReactNode[] = [];
+  let paragraph: string[] = [];
+  let list: { ordered: boolean; items: string[] } | null = null;
+
+  const flushParagraph = () => {
+    if (paragraph.length === 0) return;
+    const key = `p${blocks.length}`;
+    blocks.push(
+      <p key={key} className="mb-2 last:mb-0">
+        {renderInline(paragraph.join(" "), key)}
+      </p>,
+    );
+    paragraph = [];
+  };
+
+  const flushList = () => {
+    const current = list;
+    if (!current) return;
+    const key = `l${blocks.length}`;
+    const items = current.items.map((item, itemIndex) => (
+      <li key={`${key}-i${itemIndex}`}>{renderInline(item, `${key}-i${itemIndex}`)}</li>
+    ));
+    blocks.push(
+      current.ordered ? (
+        <ol key={key} className="mb-2 list-decimal space-y-1 pl-5 last:mb-0">
+          {items}
+        </ol>
+      ) : (
+        <ul key={key} className="mb-2 list-disc space-y-1 pl-5 last:mb-0">
+          {items}
+        </ul>
+      ),
+    );
+    list = null;
+  };
+
+  for (const rawLine of text.split("\n")) {
+    const line = rawLine.trim();
+    if (!line) {
+      flushParagraph();
+      flushList();
+      continue;
+    }
+    const heading = /^#{1,6}\s+(.*)$/.exec(line);
+    const bullet = /^[-*\u2022]\s+(.*)$/.exec(line);
+    const ordered = /^\d+[.)]\s+(.*)$/.exec(line);
+
+    if (bullet || ordered) {
+      flushParagraph();
+      const isOrdered = Boolean(ordered);
+      if (!list || list.ordered !== isOrdered) {
+        flushList();
+        list = { ordered: isOrdered, items: [] };
+      }
+      list?.items.push((bullet ?? ordered)?.[1] ?? "");
+      continue;
+    }
+
+    flushList();
+
+    if (heading) {
+      flushParagraph();
+      const key = `h${blocks.length}`;
+      blocks.push(
+        <p key={key} className="mb-1 font-semibold text-white">
+          {renderInline(heading[1], key)}
+        </p>,
+      );
+      continue;
+    }
+
+    paragraph.push(line);
+  }
+
+  flushParagraph();
+  flushList();
+
+  return <>{blocks}</>;
+}
+
 const SUGGESTIONS = [
   "What does Taher build?",
   "What's his tech stack?",
@@ -173,13 +298,17 @@ const ChatAssistant = () => {
                   key={`${message.role}-${index}`}
                   dir="auto"
                   className={cn(
-                    "max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed",
+                    "max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed",
                     message.role === "user"
-                      ? "ml-auto bg-cyber-orange text-white"
+                      ? "ml-auto whitespace-pre-wrap bg-cyber-orange text-white"
                       : "border border-white/10 bg-white/5 text-gray-200",
                   )}
                 >
-                  {message.content}
+                  {message.role === "assistant" ? (
+                    <Markdown text={message.content} />
+                  ) : (
+                    message.content
+                  )}
                 </div>
               ))}
 

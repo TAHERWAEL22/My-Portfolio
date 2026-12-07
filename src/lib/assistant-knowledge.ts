@@ -95,6 +95,13 @@ export const PROFILE = {
       stack: ["C#", "WPF", ".NET 8", "Entity Framework Core", "SQLite"],
     },
     {
+      name: "CCS - Chest X-ray effusion screener",
+      status: "Course project for a computational cognitive science class",
+      detail:
+        "A MobileNetV2 network that estimates the probability of pleural effusion from a chest radiograph, with a Streamlit page that turns that posterior into a decision using a loss matrix and a prevalence prior. Trained on a 4,032-image slice of NIH ChestXray14 split by patient, and it reports 0.838 ROC AUC and 0.435 average precision on 849 held-out images. A student project, not a medical device.",
+      stack: ["Python", "PyTorch", "MobileNetV2", "Streamlit"],
+    },
+    {
       name: "This portfolio site",
       live: "https://my-portfolio-phi-seven-74.vercel.app",
       status: "Live",
@@ -255,6 +262,12 @@ export const PROFILE_AR = {
       status: "تطبيق ويندوز سطح مكتب",
       detail:
         "تطبيق إدارة عيادة: سجلات مرضى، وأطباء وتوزيع المرضى عليهم، وحجز مواعيد بفترة إعادة جدولة، وشاشة رئيسية، وتقرير أرباح شهري. WPF على .NET 8 مع Entity Framework Core على قاعدة SQLite محلية.",
+    },
+    {
+      name: "CCS - Chest X-ray effusion screener",
+      status: "مشروع مادة العلوم المعرفية الحاسوبية",
+      detail:
+        "شبكة MobileNetV2 بتقدّر احتمال وجود انصباب جنبي (pleural effusion) من صورة أشعة صدر، مع صفحة Streamlit بتحوّل الاحتمال ده لقرار باستخدام loss matrix وprior للانتشار. اتدربت على 4,032 صورة من NIH ChestXray14 مقسومة حسب المريض، وبتطلع 0.838 ROC AUC و0.435 average precision على 849 صورة اختبار. مشروع طالب، مش جهاز طبي.",
     },
     {
       name: "This portfolio site",
