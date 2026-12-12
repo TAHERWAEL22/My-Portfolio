@@ -32,6 +32,27 @@ const sanadShots = [
   },
 ];
 
+const helalShots = [
+  {
+    src: "/helal/storefront.webp",
+    title: "Storefront",
+    caption: "Product grid with stock status on every card, search and a cart that survives a reload.",
+    ratio: "1440/900",
+  },
+  {
+    src: "/helal/cart.webp",
+    title: "Cart drawer",
+    caption: "Slides in over the page: quantities, per-line prices and the running total.",
+    ratio: "1440/900",
+  },
+  {
+    src: "/helal/checkout.webp",
+    title: "Checkout",
+    caption: "Customer details, cash or online payment, and an order summary priced from the cart.",
+    ratio: "1440/900",
+  },
+];
+
 const ProjectDetail = () => {
   const params = useParams();
   const project = projects.find((p) => p.id === params.id);
@@ -70,7 +91,7 @@ const ProjectDetail = () => {
     { id: "tech", title: isAria ? "AI Architecture" : headings.tech, icon: <Cpu className="h-4 w-4" /> },
     { id: "features", title: isAria ? "Intelligence" : headings.features, icon: <Zap className="h-4 w-4" /> },
     { id: "architecture", title: isAria ? "Security Protocols" : headings.architecture, icon: <Shield className="h-4 w-4" /> },
-    isHelal ? { id: "gallery", title: "Experience", icon: <Sparkles className="h-4 w-4" /> } : null,
+    isHelal ? { id: "gallery", title: "Screens", icon: <Sparkles className="h-4 w-4" /> } : null,
     isSanad ? { id: "screens", title: "Screens", icon: <Layers className="h-4 w-4" /> } : null,
     project.documentation?.codeSnippet ? { id: "code", title: isAria ? "System Prompt" : "Core Logic", icon: <Code className="h-4 w-4" /> } : null,
   ].filter(Boolean) as { id: string, title: string, icon: React.ReactNode }[];
@@ -444,24 +465,62 @@ const ProjectDetail = () => {
               </section>
 
               {isHelal && (
-                <section id="gallery" className="scroll-mt-24 space-y-12">
+                <section id="gallery" className="scroll-mt-24 space-y-8">
                   <div className="flex items-center gap-6">
-                    <h2 className="text-2xl font-bold tracking-tight text-white">Interactive Gallery</h2>
+                    <h2 className="text-2xl font-bold tracking-tight text-white">Screens from the running app</h2>
                     <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                   </div>
+                  <p className="max-w-2xl text-sm leading-relaxed text-gray-500">
+                    The store running locally from the public repo. The Supabase
+                    project is paused, so the catalog is a local mock: product
+                    rows and photos come from a demo dataset, and checkout was
+                    not run against a live database.
+                  </p>
                   <div className="grid gap-6 sm:grid-cols-2">
-                    {[1, 2].map((i) => (
-                      <motion.div 
-                        key={i}
-                        whileHover={{ scale: 1.02 }}
-                        className="aspect-video relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 group"
-                      >
-                        <div className="absolute inset-0 flex items-center justify-center text-gray-600 uppercase tracking-widest text-xs font-bold">
-                          Product View 0{i}
+                    {helalShots.map((shot) => (
+                      <figure key={shot.src} className="space-y-3">
+                        <div
+                          className="relative overflow-hidden rounded-2xl border border-white/10 bg-black/40"
+                          style={{ aspectRatio: shot.ratio }}
+                        >
+                          <Image
+                            src={shot.src}
+                            alt={`Helal Store: ${shot.title}`}
+                            fill
+                            sizes="(max-width: 640px) 100vw, 50vw"
+                            className="object-cover object-top"
+                          />
                         </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                      </motion.div>
+                        <figcaption className="space-y-1">
+                          <p className="text-sm font-semibold text-white">{shot.title}</p>
+                          <p className="text-xs leading-relaxed text-gray-500">{shot.caption}</p>
+                        </figcaption>
+                      </figure>
                     ))}
+                    <figure className="space-y-3">
+                      <div className="grid grid-cols-2 gap-3">
+                        {["/helal/mobile-home.webp", "/helal/mobile-products.webp"].map((src, i) => (
+                          <div
+                            key={src}
+                            className="relative aspect-[390/844] overflow-hidden rounded-2xl border border-white/10 bg-black/40"
+                          >
+                            <Image
+                              src={src}
+                              alt={`Helal Store on a phone: ${i === 0 ? "home" : "products"}`}
+                              fill
+                              sizes="25vw"
+                              className="object-cover object-top"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                      <figcaption className="space-y-1">
+                        <p className="text-sm font-semibold text-white">Phone</p>
+                        <p className="text-xs leading-relaxed text-gray-500">
+                          Home and product listing at 390px, the width most of this store's traffic would arrive at.
+                        </p>
+                      </figcaption>
+                    </figure>
                   </div>
                 </section>
               )}
