@@ -8,7 +8,7 @@ const skillCategories = [
   {
     title: "AI & Machine Learning",
     icon: <Brain className="h-8 w-8 text-cyber-orange" />,
-    skills: ["Gemini API", "Large Language Models (LLMs)", "n8n Automation", "TensorFlow", "NLP"],
+    skills: ["Gemini API", "Large Language Models (LLMs)", "n8n Automation", "PyTorch"],
   },
   {
     title: "Software Engineering",
@@ -26,7 +26,7 @@ const Skills = () => {
   return (
     <section id="skills" className="w-full py-24">
       <div className="mb-16">
-        <h2 className="text-3xl font-bold text-white sm:text-4xl">Expertise</h2>
+        <h2 className="text-3xl font-bold text-white sm:text-4xl">Skills</h2>
         <div className="mt-2 h-1 w-20 bg-cyber-blue" />
       </div>
 

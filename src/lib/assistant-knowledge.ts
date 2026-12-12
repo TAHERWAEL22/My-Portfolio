@@ -10,7 +10,7 @@ export const PROFILE = {
   name: "Taher Wael",
   nameAr: "طاهر وائل",
   location: "Cairo, Egypt",
-  headline: "AI engineer, front-end developer and cybersecurity specialist",
+  headline: "AI and front-end developer who also tests products for security",
   born: "2006 (20 years old)",
   status: "Undergraduate student at the Faculty of Artificial Intelligence, Delta University for Science and Technology, Egypt. Still studying.",
 
@@ -30,12 +30,6 @@ export const PROFILE = {
       where: "Delta University for Science and Technology, Egypt",
       detail:
         "Coursework includes machine learning, deep learning, cryptography, big data, agent-based systems and cognitive science. Still enrolled.",
-    },
-    {
-      what: "Cybersecurity certification",
-      where: "British University",
-      detail:
-        "Listed on his portfolio as a cybersecurity certification covering network security, threat management and digital forensics.",
     },
   ],
 
@@ -76,9 +70,10 @@ export const PROFILE = {
     },
     {
       name: "Zamak (زمامك) - QA and security testing",
+      live: "https://zemamk.com",
       status: "Client work, testing only",
       detail:
-        "Quality assurance and security testing for a Saudi client's web platform, which the client now calls المنصة: functional testing of the pages and flows, performance testing of how fast they load and respond, and a security review. Testing only, not development - the platform and its code belong to the client.",
+        "Quality assurance and security testing for a Saudi client's web platform, live at zemamk.com: functional testing of the pages and flows, performance testing of how fast they load and respond, and a security review. Testing only, not development - the platform and its code belong to the client.",
       stack: ["QA", "Performance testing", "Security review"],
     },
     {
@@ -134,17 +129,10 @@ export const PROFILE = {
     {
       name: "Wedding invitation site",
       live: "https://ziad-and-amani-wedding.vercel.app",
-      status: "Delivered, commissioned work for a couple",
+      status: "Built for a couple",
       detail:
-        "An interactive wedding invitation built as commissioned work for a couple: one animated Arabic page with their details and music, in plain HTML, CSS and JavaScript, deployed as a static site on Vercel.",
+        "An interactive wedding invitation built for a couple: one animated Arabic page with their details and music, in plain HTML, CSS and JavaScript, deployed as a static site on Vercel.",
       stack: ["HTML", "CSS", "JavaScript", "Vercel"],
-    },
-    {
-      name: "16-bit Hardware ALU",
-      status: "Digital logic coursework",
-      detail:
-        "A 16-bit arithmetic logic unit written in VHDL for a digital logic design course.",
-      stack: ["VHDL", "Digital logic design"],
     },
   ],
 
@@ -154,8 +142,7 @@ export const PROFILE = {
       "Large language models and prompt engineering",
       "Agent workflows",
       "n8n automation",
-      "TensorFlow",
-      "NLP",
+      "PyTorch",
     ],
     "Software engineering": [
       "Next.js",
@@ -201,7 +188,7 @@ export const PROFILE = {
  * nothing that is not in PROFILE above; keep the two in step when editing.
  */
 export const PROFILE_AR = {
-  headline: "مهندس ذكاء اصطناعي، ومطوّر واجهات أمامية، ومتخصص أمن سيبراني",
+  headline: "مطوّر ذكاء اصطناعي وواجهات أمامية، وبيختبر الأمان كمان",
   born: "2006 (عمره 20 سنة)",
   status: "طالب بكالوريوس في كلية الذكاء الاصطناعي، جامعة الدلتا للعلوم والتكنولوجيا، مصر. لسه بيدرس.",
 
@@ -221,12 +208,6 @@ export const PROFILE_AR = {
       where: "جامعة الدلتا للعلوم والتكنولوجيا، مصر",
       detail:
         "المواد بتشمل تعلم الآلة، والتعلم العميق، والتشفير، والبيانات الضخمة، والأنظمة القائمة على الوكلاء، والعلوم المعرفية. لسه مسجل.",
-    },
-    {
-      what: "شهادة أمن سيبراني",
-      where: "الجامعة البريطانية",
-      detail:
-        "مذكورة على البورتفوليو كشهادة أمن سيبراني بتغطي أمن الشبكات، وإدارة التهديدات، والتحقيق الجنائي الرقمي.",
     },
   ],
 
@@ -264,7 +245,7 @@ export const PROFILE_AR = {
       name: "Zamak (زمامك) - اختبار جودة وأمان",
       status: "شغل عميل، اختبار بس",
       detail:
-        "اختبار جودة وأمان لمنصة ويب لعميل سعودي، العميل بيسماها دلوقتي المنصة: اختبار وظايف الصفحات والمسارات، واختبار أداء لسرعة التحميل والاستجابة، ومراجعة أمان. اختبار بس مش تطوير، والمنصة وكودها بتاع العميل.",
+        "اختبار جودة وأمان لمنصة ويب لعميل سعودي، شغالة لايف على zemamk.com: اختبار وظايف الصفحات والمسارات، واختبار أداء لسرعة التحميل والاستجابة، ومراجعة أمان. اختبار بس مش تطوير، والمنصة وكودها بتاع العميل.",
     },
     {
       name: "STREX + VaultGuard Suite",
@@ -310,14 +291,9 @@ export const PROFILE_AR = {
     },
     {
       name: "Wedding invitation site",
-      status: "اتسلّم، شغل بالطلب لعروسين",
+      status: "اتعمل لعروسين",
       detail:
-        "دعوة فرح تفاعلية اتعملت بالطلب لعروسين: صفحة عربي واحدة متحركة فيها تفاصيلهم والموسيقى، بـ HTML وCSS وJavaScript، ومنشورة كموقع ثابت على Vercel.",
-    },
-    {
-      name: "16-bit Hardware ALU",
-      status: "شغل مادة تصميم منطقي",
-      detail: "وحدة حساب ومنطق 16-بت مكتوبة بـ VHDL لمادة تصميم منطقي.",
+        "دعوة فرح تفاعلية اتعملت لعروسين: صفحة عربي واحدة متحركة فيها تفاصيلهم والموسيقى، بـ HTML وCSS وJavaScript، ومنشورة كموقع ثابت على Vercel.",
     },
   ],
 
@@ -327,8 +303,7 @@ export const PROFILE_AR = {
       "النماذج اللغوية الكبيرة وهندسة البرومبت",
       "سير عمل الوكلاء",
       "n8n",
-      "TensorFlow",
-      "NLP",
+      "PyTorch",
     ],
     "هندسة البرمجيات": [
       "Next.js",

@@ -2,30 +2,23 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { GraduationCap, Award } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 
 const items = [
   {
     type: "education",
-    title: "Bachelor's Degree",
+    title: "Undergraduate degree, in progress",
     institution: "Faculty of Artificial Intelligence, Delta University",
-    description: "Student at the Faculty of Artificial Intelligence, focusing on machine learning, deep learning, and advanced engineering principles.",
+    description: "Studying machine learning, deep learning and cryptography at the Faculty of Artificial Intelligence.",
     icon: <GraduationCap className="h-6 w-6" />,
-  },
-  {
-    type: "certification",
-    title: "Cybersecurity Certification",
-    institution: "British University",
-    description: "Cybersecurity Certified from the British University, specializing in network security, threat management, and digital forensics.",
-    icon: <Award className="h-6 w-6" />,
   },
 ];
 
 const Experience = () => {
   return (
-    <section id="experience" className="w-full py-24">
+    <section id="education" className="w-full py-24">
       <div className="mb-16">
-        <h2 className="text-3xl font-bold text-white sm:text-4xl">Journey</h2>
+        <h2 className="text-3xl font-bold text-white sm:text-4xl">Education</h2>
         <div className="mt-2 h-1 w-20 bg-cyber-orange" />
       </div>
 

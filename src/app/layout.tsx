@@ -8,8 +8,8 @@ import ChatAssistant from "@/components/ChatAssistant";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Taher Wael | AI Engineer & Cybersecurity Specialist",
-  description: "Engineering the Future of AI & Security. Portfolio of Taher Wael, featuring projects in AI, Front-end development, and Cybersecurity.",
+  title: "Taher Wael | AI & Front-end Developer, Security Testing",
+  description: "Portfolio of Taher Wael: AI, front-end and mobile projects, with security testing work.",
 };
 
 export default function RootLayout({

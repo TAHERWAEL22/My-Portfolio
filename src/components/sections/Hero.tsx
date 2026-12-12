@@ -34,7 +34,7 @@ const Hero = () => {
         className="space-y-6"
       >
         <h2 className="text-sm font-semibold tracking-[0.2em] text-cyber-orange uppercase">
-          AI Engineer | Front-end Developer | Cybersecurity
+          AI Developer | Front-end Developer | Security Testing
         </h2>
         
         <h1 className="text-5xl font-extrabold tracking-tight sm:text-7xl md:text-8xl">
@@ -48,7 +48,7 @@ const Hero = () => {
         </h1>
 
         <p className="mx-auto max-w-2xl text-lg text-gray-400 md:text-xl">
-          Building secure, intelligent, and high-performance digital experiences with a focus on cutting-edge AI integration and robust security protocols.
+          I build web and mobile apps with AI features, and I test them for security holes. AI student at Delta University.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 pt-8">

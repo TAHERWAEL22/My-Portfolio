@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Shield, Menu, X, Github, Linkedin, MessageCircle, Instagram } from "lucide-react";
 
-const navLinks = ["Projects", "Skills", "Experience", "Contact"];
+const navLinks = ["Projects", "Skills", "Education", "Contact"];
 
 const socials = [
   {

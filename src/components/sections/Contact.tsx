@@ -28,9 +28,9 @@ const Contact = () => {
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-cyber-orange/10">
             <Lock className="h-8 w-8 text-cyber-orange" />
           </div>
-          <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">Establish Secure Connection</h2>
+          <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">Get in Touch</h2>
           <p className="text-gray-400">
-            Have a project in mind or just want to say hello? Send a message through our encrypted channel.
+            Have a project in mind or just want to say hello? Send me a message and it opens in your mail app.
           </p>
           <a
             href="mailto:taherwael236@gmail.com"

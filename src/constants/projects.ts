@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   ShoppingCart,
   Mic,
-  Cpu,
   Lock,
   Calculator,
   Globe,
@@ -69,8 +68,9 @@ export const projects: Project[] = [
   {
     id: "zawqna",
     title: "Zawqna (ذوقنا)",
+    image: "/zawqna.webp",
     description:
-      "A digital QR menu for restaurants and cafés, live at zawqna.com and sold to restaurants in Saudi Arabia and Egypt. Every table carries a printed code that opens the menu in the guest's phone browser with no app, a change made in the dashboard reaches the guest within a minute, and orders arrive on the restaurant's own WhatsApp with no commission. A team project; I work on the platform itself.",
+      "A digital QR menu for restaurants and cafés, live at zawqna.com and built for restaurants in Saudi Arabia and Egypt. Every table carries a printed code that opens the menu in the guest's phone browser with no app, a change made in the dashboard reaches the guest within a minute, and orders arrive on the restaurant's own WhatsApp with no commission. A team project; I work on the platform itself.",
     tags: ["Next.js", "QR menus", "WhatsApp ordering", "Arabic-first"],
     icon: QrCode,
     color: "border-cyber-orange/50",
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     github: "",
     documentation: {
       summary:
-        "Zawqna is a digital QR menu for restaurants and cafés, live at zawqna.com and sold to restaurants in Saudi Arabia and Egypt. Each table carries a printed code that opens that restaurant's menu in the guest's phone browser, with no app to install, and anything the restaurant changes in the dashboard reaches the open menu within a minute while the printed code stays the same. The guest builds the order inside the menu and it arrives on the restaurant's own WhatsApp as one message with the items, the total and the table. A team project: I work on the platform itself.",
+        "Zawqna is a digital QR menu for restaurants and cafés, live at zawqna.com and built for restaurants in Saudi Arabia and Egypt. Each table carries a printed code that opens that restaurant's menu in the guest's phone browser, with no app to install, and anything the restaurant changes in the dashboard reaches the open menu within a minute while the printed code stays the same. The guest builds the order inside the menu and it arrives on the restaurant's own WhatsApp as one message with the items, the total and the table. A team project: I work on the platform itself.",
       techStack: [
         "Next.js",
         "One public menu page per restaurant",
@@ -103,16 +103,17 @@ export const projects: Project[] = [
   {
     id: "zamak",
     title: "Zamak (زمامك) - QA & Security Testing",
+    image: "/zemamk.webp",
     description:
-      "Quality assurance and security testing for a Saudi client's web platform, which the client now calls المنصة. I tested it end to end: the site's functions and pages, how fast they load and respond, and the security side. Testing only, not development.",
+      "Quality assurance and security testing for a Saudi client's web platform, live at zemamk.com. I tested it end to end: the site's functions and pages, how fast they load and respond, and the security side. Testing only, not development.",
     tags: ["QA", "Performance testing", "Security review", "Client work"],
     icon: ClipboardCheck,
     color: "border-cyber-blue/50",
-    link: "",
+    link: "https://zemamk.com/",
     github: "",
     documentation: {
       summary:
-        "QA and security testing for a Saudi client's web platform, Zamak, which the client now calls المنصة. The work was testing, not development: going through the site the way a real visitor would, checking that each page and each function does what it is supposed to do, measuring how the pages load and respond, and looking at the security side. The platform and its code belong to the client, so there is nothing of it to publish here.",
+        "QA and security testing for a Saudi client's web platform, Zamak (زمامك), live at zemamk.com. The work was testing, not development: going through the site the way a real visitor would, checking that each page and each function does what it is supposed to do, measuring how the pages load and respond, and looking at the security side. The platform and its code belong to the client, so there is nothing of it to publish here.",
       techStack: [
         "Functional testing",
         "Performance testing",
@@ -126,7 +127,7 @@ export const projects: Project[] = [
         "Testing only, not development: I did not develop the platform or change its code, and none of it is published here.",
       ],
       architecture:
-        "There is no code of mine to show here, because the work was testing, not building. The platform runs on the client's side and I worked against it from the outside, the way a visitor and then a tester would, which is also why there is no repository or live link on this page: neither belongs to me to publish.",
+        "There is no code of mine to show here, because the work was testing, not building. The platform runs on the client's side and I worked against it from the outside, the way a visitor and then a tester would, which is also why there is no repository link on this page: the code belongs to the client. The site itself is public, so the page links to it for reference.",
     },
   },
   {
@@ -235,7 +236,7 @@ export const projects: Project[] = [
     github: "",
     documentation: {
       summary:
-        "A Windows desktop application for a small clinic: patient records, doctors and their patients, appointments with a reschedule window, a dashboard home screen and a monthly earnings report. Everything lives in one local SQLite file, so the clinic can run it on a single PC without a server.",
+        "A Windows desktop application for a small clinic: patient records, doctors and their patients, appointments with a reschedule window, a dashboard home screen and a monthly earnings report. Everything lives in one local SQLite file, so it runs on a single PC without a server.",
       techStack: [
         "C# and WPF (XAML) on .NET 8",
         "Entity Framework Core",
@@ -287,6 +288,7 @@ export const projects: Project[] = [
   {
     id: "portfolio",
     title: "This portfolio site",
+    image: "/portfolio-site.webp",
     description:
       "The site you are reading: a Next.js 14 single page with animated project pages, and a chat assistant that answers visitor questions from one knowledge file in the repo. The Gemini key stays on the server, with rate limits on the endpoint.",
     tags: ["Next.js 14", "TypeScript", "Tailwind CSS", "Gemini API", "Vercel"],
@@ -317,7 +319,7 @@ export const projects: Project[] = [
     id: "accounting-office",
     title: "Accounting office system",
     description:
-      "An office system built for his family's accounting office, مكتب محاسبة وائل طاهر: clients with their fixed monthly amounts, a monthly statement for every client in one action, receipts with camera capture, and automatic backups. One office PC runs it; the other machines and phones open it over the office Wi-Fi.",
+      "An office system built for my family's accounting office, مكتب محاسبة وائل طاهر: clients with their fixed monthly amounts, a monthly statement for every client in one action, receipts with camera capture, and automatic backups. One office PC runs it; the other machines and phones open it over the office Wi-Fi.",
     tags: ["Node.js", "JavaScript", "SQLite"],
     icon: Calculator,
     color: "border-gray-500/50",
@@ -325,7 +327,7 @@ export const projects: Project[] = [
     github: "",
     documentation: {
       summary:
-        "An office system for his family's accounting office, مكتب محاسبة وائل طاهر. It keeps clients with their fixed monthly amounts, issues the month's statement for every client at once, records receipts (a paper receipt can be photographed with a phone camera) and backs the data up automatically. It runs as a small Node server on one office PC; the other machines and phones open it over the office Wi-Fi.",
+        "An office system for my family's accounting office, مكتب محاسبة وائل طاهر. It keeps clients with their fixed monthly amounts, issues the month's statement for every client at once, records receipts (a paper receipt can be photographed with a phone camera) and backs the data up automatically. It runs as a small Node server on one office PC; the other machines and phones open it over the office Wi-Fi.",
       techStack: [
         "Node.js with no external libraries",
         "SQLite database file",
@@ -345,8 +347,9 @@ export const projects: Project[] = [
   {
     id: "wedding-invitation",
     title: "Wedding invitation site",
+    image: "/wedding-invitation.webp",
     description:
-      "An interactive wedding invitation built as commissioned work for a couple: one animated Arabic page with their details and music, in plain HTML, CSS and JavaScript, deployed as a static site on Vercel.",
+      "An interactive wedding invitation built for a couple: one animated Arabic page with their details and music, in plain HTML, CSS and JavaScript, deployed as a static site on Vercel.",
     tags: ["HTML", "CSS", "JavaScript", "Vercel"],
     icon: Heart,
     color: "border-gray-500/50",
@@ -354,7 +357,7 @@ export const projects: Project[] = [
     github: "https://github.com/TAHERWAEL22/ziad-and-amani-wedding",
     documentation: {
       summary:
-        "A wedding invitation page built as commissioned work for a couple. One animated Arabic page carries the invitation, their details and the music, in plain HTML, CSS and JavaScript, and it is deployed as a static site on Vercel so the couple can send a link to their guests.",
+        "A wedding invitation page built for a couple. One animated Arabic page carries the invitation, their details and the music, in plain HTML, CSS and JavaScript, and it is deployed as a static site on Vercel so the couple can send a link to their guests.",
       techStack: ["HTML", "CSS", "JavaScript", "Vercel static hosting"],
       features: [
         "One page: the invitation, the couple's details and the music on a single scrolling page.",
@@ -363,16 +366,5 @@ export const projects: Project[] = [
       architecture:
         "A single HTML file with an mp3 beside it and a vercel.json for hosting. No build step and no server: Vercel serves the file as it is.",
     },
-  },
-  {
-    id: "hardware-alu",
-    title: "Hardware ALU",
-    description:
-      "A 16-bit arithmetic logic unit written in VHDL for a digital logic design course.",
-    tags: ["Hardware", "VHDL", "Digital Logic"],
-    icon: Cpu,
-    color: "border-gray-500/50",
-    link: "",
-    github: "",
   },
 ];

@@ -33,16 +33,16 @@ const ProjectDetail = () => {
         summary: "The Engagement",
       }
     : {
-        badge: isHelal ? "Enterprise Case Study" : "Project Case Study",
-        overview: "The Challenge & Vision",
-        tech: "Advanced Tech Ecosystem",
-        features: "Core Functionalities",
-        architecture: "Performance & Scalability",
-        summary: "The Challenge & Vision",
+        badge: "Project Case Study",
+        overview: "What It Is",
+        tech: "The Stack",
+        features: "What It Does",
+        architecture: "How It's Built",
+        summary: "What It Is",
       };
 
   const sections = [
-    { id: "summary", title: isAria ? "The Vision" : isZamak ? "The Engagement" : "Executive Overview", icon: <Globe className="h-4 w-4" /> },
+    { id: "summary", title: isAria ? "The Vision" : isZamak ? "The Engagement" : headings.overview, icon: <Globe className="h-4 w-4" /> },
     { id: "tech", title: isAria ? "AI Architecture" : headings.tech, icon: <Cpu className="h-4 w-4" /> },
     { id: "features", title: isAria ? "Intelligence" : headings.features, icon: <Zap className="h-4 w-4" /> },
     { id: "architecture", title: isAria ? "Security Protocols" : headings.architecture, icon: <Shield className="h-4 w-4" /> },
@@ -127,7 +127,7 @@ const ProjectDetail = () => {
                       )}
                     >
                       <ExternalLink className="h-4 w-4" />
-                      Live Demo
+                      Live Site
                     </a>
                   )}
                   {project.github && project.github !== "#" && (
@@ -248,6 +248,24 @@ const ProjectDetail = () => {
                 </>
               )}
             </header>
+
+            {!isAria && project.image && (
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative mb-24 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-cyber-orange/20 bg-black/40 shadow-[0_0_50px_rgba(255,107,0,0.12)]"
+              >
+                <Image
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 1100px"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                />
+              </motion.div>
+            )}
 
             {/* Documentation Content */}
             <div className="space-y-32">
