@@ -67,6 +67,21 @@ export const PROFILE = {
       stack: ["Python", "Flask", "Gemini API", "Vercel"],
     },
     {
+      name: "Zawqna (ذوقنا)",
+      live: "https://zawqna.com",
+      status: "Live, team project",
+      detail:
+        "A digital QR menu for restaurants and cafés in Saudi Arabia and Egypt. A printed code on each table opens the restaurant's menu in the guest's phone browser with no app, anything the owner changes in the dashboard reaches the guest within a minute while the printed code stays the same, and orders arrive on the restaurant's own WhatsApp as one message with the items, the total and the table, with no commission. Four menu designs, print-ready table codes, aggregate stats, and an Arabic-first interface with an English toggle. Taher works on the platform itself, with a team.",
+      stack: ["Next.js", "QR menus", "WhatsApp ordering", "Arabic-first"],
+    },
+    {
+      name: "Zamak (زمامك) - QA and security testing",
+      status: "Client work, testing only",
+      detail:
+        "Quality assurance and security testing for a Saudi client's web platform, which the client now calls المنصة: functional testing of the pages and flows, performance testing of how fast they load and respond, and a security review. Testing only, not development - the platform and its code belong to the client.",
+      stack: ["QA", "Performance testing", "Security review"],
+    },
+    {
       name: "STREX + VaultGuard Suite",
       status: "Local desktop app, private repository",
       detail:
@@ -238,6 +253,18 @@ export const PROFILE_AR = {
       status: "شغال لايف",
       detail:
         "مدرب لياقة بالذكاء الاصطناعي على Gemini API: خطط تمرين، وتحليل للسعرات والماكروز، وشات فاكر سياق الكلام. تطبيق Flask متحوّل لفانكشن Python على Vercel بواجهة HTML وCSS وJavaScript. مفتاح الـ API على السيرفر، مع قائمة أصول مسموحة وحد لعدد الطلبات.",
+    },
+    {
+      name: "Zawqna (ذوقنا)",
+      status: "شغال لايف، مشروع فريق",
+      detail:
+        "قائمة رقمية بكود QR للمطاعم والكافيهات في السعودية ومصر. كود مطبوع على كل طاولة بيفتح قائمة المطعم في متصفح جوال الزبون من غير تطبيق، وأي تغيير بيعمله صاحب المطعم في لوحة التحكم بيوصل للزبون خلال دقيقة والكود المطبوع بيفضل زي ما هو، والطلبات بتوصل على واتساب المطعم نفسه في رسالة واحدة فيها الأصناف والإجمالي والطاولة، من غير عمولة. أربعة أشكال للقائمة، وكروت طاولات جاهزة للطباعة، وإحصائيات مجمّعة، وواجهة عربي أولًا بزر إنجليزي. طاهر بيشتغل على المنصة نفسها مع فريق.",
+    },
+    {
+      name: "Zamak (زمامك) - اختبار جودة وأمان",
+      status: "شغل عميل، اختبار بس",
+      detail:
+        "اختبار جودة وأمان لمنصة ويب لعميل سعودي، العميل بيسماها دلوقتي المنصة: اختبار وظايف الصفحات والمسارات، واختبار أداء لسرعة التحميل والاستجابة، ومراجعة أمان. اختبار بس مش تطوير، والمنصة وكودها بتاع العميل.",
     },
     {
       name: "STREX + VaultGuard Suite",

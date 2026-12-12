@@ -1,6 +1,8 @@
 import React from "react";
 import {
   BrainCircuit,
+  QrCode,
+  ClipboardCheck,
   ShieldCheck,
   ShoppingCart,
   Mic,
@@ -62,6 +64,69 @@ export const projects: Project[] = [
       ],
       architecture:
         "One Vercel Python function (app.py, with the application in api/index.py) serves both the JSON API and the static files in frontend/. There is deliberately no vercel.json rewrite: a rewrite made the function receive the rewritten path and answer 404 to every request. The front end is plain JavaScript, and the database is SQLite under /tmp, so it resets when the function restarts.",
+    },
+  },
+  {
+    id: "zawqna",
+    title: "Zawqna (ذوقنا)",
+    description:
+      "A digital QR menu for restaurants and cafés, live at zawqna.com and sold to restaurants in Saudi Arabia and Egypt. Every table carries a printed code that opens the menu in the guest's phone browser with no app, a change made in the dashboard reaches the guest within a minute, and orders arrive on the restaurant's own WhatsApp with no commission. A team project; I work on the platform itself.",
+    tags: ["Next.js", "QR menus", "WhatsApp ordering", "Arabic-first"],
+    icon: QrCode,
+    color: "border-cyber-orange/50",
+    link: "https://zawqna.com",
+    github: "",
+    documentation: {
+      summary:
+        "Zawqna is a digital QR menu for restaurants and cafés, live at zawqna.com and sold to restaurants in Saudi Arabia and Egypt. Each table carries a printed code that opens that restaurant's menu in the guest's phone browser, with no app to install, and anything the restaurant changes in the dashboard reaches the open menu within a minute while the printed code stays the same. The guest builds the order inside the menu and it arrives on the restaurant's own WhatsApp as one message with the items, the total and the table. A team project: I work on the platform itself.",
+      techStack: [
+        "Next.js",
+        "One public menu page per restaurant",
+        "Arabic-first, English toggle",
+        "Print-ready per-table QR codes",
+        "WhatsApp order handoff",
+        "Restaurant dashboard",
+      ],
+      features: [
+        "Live menu, fixed code: a price, a sold-out dish or a finished offer changes on the guest's phone within a minute, and the code printed on the table never changes.",
+        "Sold out in one tap: mark a dish unavailable, change a price or end an offer in the dashboard and every open menu follows without a refresh.",
+        "Orders on WhatsApp: the guest sends one message with the items, the total, the name and the table number. No commission, and no new device in the kitchen.",
+        "Four menu designs: Card, Market, Showcase and Classic, each carrying the restaurant's logo, colour and font.",
+        "Print-ready table codes: banner, table-tent and menu-slip designs, exported from the dashboard's sharing page.",
+        "Stats: visits, the most viewed and most ordered dishes, peak hours and which table the visit came from, kept as aggregate numbers only, with no guest names, phone numbers or addresses stored.",
+        "Two markets: prices in riyals or pounds, opening hours in the city's own time zone, and a first month free with no card.",
+      ],
+      architecture:
+        "One web app serves every restaurant: the platform holds the menu data and renders a public menu page per restaurant at /menu/<restaurant>, and a signed-in dashboard is where the owner edits items, prices, photos, themes and table codes. Each table's QR code points at the restaurant's menu page with the table encoded in it, so an order arrives already tagged with the table it came from. Nothing but the link is printed, which is why a menu change costs nothing and needs no reprint.",
+    },
+  },
+  {
+    id: "zamak",
+    title: "Zamak (زمامك) - QA & Security Testing",
+    description:
+      "Quality assurance and security testing for a Saudi client's web platform, which the client now calls المنصة. I tested it end to end: the site's functions and pages, how fast they load and respond, and the security side. Testing only, not development.",
+    tags: ["QA", "Performance testing", "Security review", "Client work"],
+    icon: ClipboardCheck,
+    color: "border-cyber-blue/50",
+    link: "",
+    github: "",
+    documentation: {
+      summary:
+        "QA and security testing for a Saudi client's web platform, Zamak, which the client now calls المنصة. The work was testing, not development: going through the site the way a real visitor would, checking that each page and each function does what it is supposed to do, measuring how the pages load and respond, and looking at the security side. The platform and its code belong to the client, so there is nothing of it to publish here.",
+      techStack: [
+        "Functional testing",
+        "Performance testing",
+        "Security review",
+        "Client work, testing only",
+      ],
+      features: [
+        "Functional testing: the site's pages and its main flows, checked one by one against what they are meant to do.",
+        "Performance: how quickly the pages load and respond, and where they slow down.",
+        "Security review: the common web weaknesses, from how the site handles input to pages that should sit behind a sign-in and data it should not expose.",
+        "Testing only, not development: I did not develop the platform or change its code, and none of it is published here.",
+      ],
+      architecture:
+        "There is no code of mine to show here, because the work was testing, not building. The platform runs on the client's side and I worked against it from the outside, the way a visitor and then a tester would, which is also why there is no repository or live link on this page: neither belongs to me to publish.",
     },
   },
   {

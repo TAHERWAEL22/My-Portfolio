@@ -19,12 +19,33 @@ const ProjectDetail = () => {
 
   const isHelal = project.id === 'helal';
   const isAria = project.id === 'aria';
+  const isZamak = project.id === 'zamak';
+
+  // A testing engagement is not a build: it has a scope and a method, not a
+  // stack and an architecture, so its case study uses its own section names.
+  const headings = isZamak
+    ? {
+        badge: "Client Work - Testing",
+        overview: "The Engagement",
+        tech: "Testing Scope",
+        features: "What Was Tested",
+        architecture: "How It Was Run",
+        summary: "The Engagement",
+      }
+    : {
+        badge: isHelal ? "Enterprise Case Study" : "Project Case Study",
+        overview: "The Challenge & Vision",
+        tech: "Advanced Tech Ecosystem",
+        features: "Core Functionalities",
+        architecture: "Performance & Scalability",
+        summary: "The Challenge & Vision",
+      };
 
   const sections = [
-    { id: "summary", title: isAria ? "The Vision" : "Executive Overview", icon: <Globe className="h-4 w-4" /> },
-    { id: "tech", title: isAria ? "AI Architecture" : "Technical Ecosystem", icon: <Cpu className="h-4 w-4" /> },
-    { id: "features", title: isAria ? "Intelligence" : "Key Features", icon: <Zap className="h-4 w-4" /> },
-    { id: "architecture", title: isAria ? "Security Protocols" : "System Architecture", icon: <Shield className="h-4 w-4" /> },
+    { id: "summary", title: isAria ? "The Vision" : isZamak ? "The Engagement" : "Executive Overview", icon: <Globe className="h-4 w-4" /> },
+    { id: "tech", title: isAria ? "AI Architecture" : headings.tech, icon: <Cpu className="h-4 w-4" /> },
+    { id: "features", title: isAria ? "Intelligence" : headings.features, icon: <Zap className="h-4 w-4" /> },
+    { id: "architecture", title: isAria ? "Security Protocols" : headings.architecture, icon: <Shield className="h-4 w-4" /> },
     isHelal ? { id: "gallery", title: "Experience", icon: <Sparkles className="h-4 w-4" /> } : null,
     project.documentation?.codeSnippet ? { id: "code", title: isAria ? "System Prompt" : "Core Logic", icon: <Code className="h-4 w-4" /> } : null,
   ].filter(Boolean) as { id: string, title: string, icon: React.ReactNode }[];
@@ -212,7 +233,7 @@ const ProjectDetail = () => {
                         : "border-cyber-orange/20 bg-cyber-orange/5 text-cyber-orange"
                     )}
                   >
-                    {isHelal ? "Enterprise Case Study" : "Project Case Study"}
+                    {headings.badge}
                   </motion.div>
                   <h1 className="text-5xl font-black tracking-tighter text-white sm:text-7xl lg:text-8xl">
                     {project.title}
@@ -232,7 +253,7 @@ const ProjectDetail = () => {
             <div className="space-y-32">
               <section id="summary" className="scroll-mt-24 space-y-8">
                 <div className="flex items-center gap-6">
-                  <h2 className="text-2xl font-bold tracking-tight text-white">{isAria ? "The Vision" : "The Challenge & Vision"}</h2>
+                  <h2 className="text-2xl font-bold tracking-tight text-white">{isAria ? "The Vision" : headings.overview}</h2>
                   <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                 </div>
                 <div className="prose prose-invert max-w-none">
@@ -266,7 +287,7 @@ const ProjectDetail = () => {
 
               <section id="tech" className="scroll-mt-24 space-y-12">
                 <div className="flex items-center gap-6">
-                  <h2 className="text-2xl font-bold tracking-tight text-white">Advanced Tech Ecosystem</h2>
+                  <h2 className="text-2xl font-bold tracking-tight text-white">{headings.tech}</h2>
                   <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -292,7 +313,7 @@ const ProjectDetail = () => {
 
               <section id="features" className="scroll-mt-24 space-y-12">
                 <div className="flex items-center gap-6">
-                  <h2 className="text-2xl font-bold tracking-tight text-white">{isAria ? "Intelligence" : "Core Functionalities"}</h2>
+                  <h2 className="text-2xl font-bold tracking-tight text-white">{isAria ? "Intelligence" : headings.features}</h2>
                   <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                 </div>
                 <div className={cn(
@@ -352,7 +373,7 @@ const ProjectDetail = () => {
 
               <section id="architecture" className="scroll-mt-24 space-y-12">
                 <div className="flex items-center gap-6">
-                  <h2 className="text-2xl font-bold tracking-tight text-white">{isAria ? "Security & Reliability" : "Performance & Scalability"}</h2>
+                  <h2 className="text-2xl font-bold tracking-tight text-white">{isAria ? "Security & Reliability" : headings.architecture}</h2>
                   <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                 </div>
                 <div className="relative overflow-hidden rounded-[2.5rem] border border-white/5 bg-white/[0.02] p-12 backdrop-blur-3xl">
