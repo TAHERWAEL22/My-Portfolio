@@ -40,7 +40,7 @@ export const PROFILE = {
         "Designs, builds and ships his own products - web apps, mobile apps and AI tools - using modern AI coding assistants alongside hand-written code.",
     },
     {
-      what: "QA and security testing, Zamak",
+      what: "QA and security testing, Zemamk",
       detail:
         "Tested a Saudi client's website across functionality, performance and security.",
     },
@@ -69,7 +69,7 @@ export const PROFILE = {
       stack: ["Next.js", "QR menus", "WhatsApp ordering", "Arabic-first"],
     },
     {
-      name: "Zamak (زمامك) - QA and security testing",
+      name: "Zemamk (زمامك) - QA and security testing",
       live: "https://zemamk.com",
       status: "Client work, testing only",
       detail:
@@ -218,7 +218,7 @@ export const PROFILE_AR = {
         "بيصمم ويبني ويطلّع منتجاته بنفسه: تطبيقات ويب وموبايل وأدوات ذكاء اصطناعي، بيستخدم فيها أدوات برمجة بالذكاء الاصطناعي جنب الكود اللي بيكتبه بنفسه.",
     },
     {
-      what: "اختبار جودة وأمان، Zamak",
+      what: "اختبار جودة وأمان، Zemamk",
       detail: "اختبر موقع عميل سعودي من ناحية الوظائف والأداء والأمان.",
     },
     {
@@ -242,7 +242,7 @@ export const PROFILE_AR = {
         "قائمة رقمية بكود QR للمطاعم والكافيهات في السعودية ومصر. كود مطبوع على كل طاولة بيفتح قائمة المطعم في متصفح جوال الزبون من غير تطبيق، وأي تغيير بيعمله صاحب المطعم في لوحة التحكم بيوصل للزبون خلال دقيقة والكود المطبوع بيفضل زي ما هو، والطلبات بتوصل على واتساب المطعم نفسه في رسالة واحدة فيها الأصناف والإجمالي والطاولة، من غير عمولة. أربعة أشكال للقائمة، وكروت طاولات جاهزة للطباعة، وإحصائيات مجمّعة، وواجهة عربي أولًا بزر إنجليزي. طاهر بيشتغل على المنصة نفسها مع فريق.",
     },
     {
-      name: "Zamak (زمامك) - اختبار جودة وأمان",
+      name: "Zemamk (زمامك) - اختبار جودة وأمان",
       status: "شغل عميل، اختبار بس",
       detail:
         "اختبار جودة وأمان لمنصة ويب لعميل سعودي، شغالة لايف على zemamk.com: اختبار وظايف الصفحات والمسارات، واختبار أداء لسرعة التحميل والاستجابة، ومراجعة أمان. اختبار بس مش تطوير، والمنصة وكودها بتاع العميل.",

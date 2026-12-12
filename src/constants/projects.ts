@@ -102,7 +102,7 @@ export const projects: Project[] = [
   },
   {
     id: "zamak",
-    title: "Zamak (زمامك) - QA & Security Testing",
+    title: "Zemamk (زمامك) - QA & Security Testing",
     image: "/zemamk.webp",
     description:
       "Quality assurance and security testing for a Saudi client's web platform, live at zemamk.com. I tested it end to end: the site's functions and pages, how fast they load and respond, and the security side. Testing only, not development.",
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     github: "",
     documentation: {
       summary:
-        "QA and security testing for a Saudi client's web platform, Zamak (زمامك), live at zemamk.com. The work was testing, not development: going through the site the way a real visitor would, checking that each page and each function does what it is supposed to do, measuring how the pages load and respond, and looking at the security side. The platform and its code belong to the client, so there is nothing of it to publish here.",
+        "QA and security testing for a Saudi client's web platform, Zemamk (زمامك), live at zemamk.com. The work was testing, not development: going through the site the way a real visitor would, checking that each page and each function does what it is supposed to do, measuring how the pages load and respond, and looking at the security side. The platform and its code belong to the client, so there is nothing of it to publish here.",
       techStack: [
         "Functional testing",
         "Performance testing",
