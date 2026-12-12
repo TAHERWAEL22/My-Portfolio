@@ -19,7 +19,7 @@ const groups: { key: ProjectGroup; id: string; title: string; blurb: string; ids
     id: "personal-projects",
     title: "Personal Projects",
     blurb: "Built on my own, end to end.",
-    ids: ["accounting-office", "aria", "helal", "portfolio", "wedding-invitation"],
+    ids: ["accounting-office", "aria", "helal", "portfolio"],
   },
   {
     key: "university",

@@ -9,7 +9,6 @@ import {
   Lock,
   Calculator,
   Globe,
-  Heart,
   Stethoscope,
 } from "lucide-react";
 
@@ -355,30 +354,6 @@ export const projects: Project[] = [
       ],
       architecture:
         "One Node process (server.js) with no dependencies serves the interface and keeps everything under data/: the SQLite database, uploaded files and backups. A password set in settings is required before the system accepts a connection from outside the office network. It records and prints; the official tax invoices are still issued through the Egyptian Tax Authority system, not here.",
-    },
-  },
-  {
-    id: "wedding-invitation",
-    group: "personal",
-    title: "Wedding invitation site",
-    image: "/wedding-invitation.webp",
-    description:
-      "An interactive wedding invitation built for a couple: one animated Arabic page with their details and music, in plain HTML, CSS and JavaScript, deployed as a static site on Vercel.",
-    tags: ["HTML", "CSS", "JavaScript", "Vercel"],
-    icon: Heart,
-    color: "border-gray-500/50",
-    link: "https://ziad-and-amani-wedding.vercel.app/",
-    github: "https://github.com/TAHERWAEL22/ziad-and-amani-wedding",
-    documentation: {
-      summary:
-        "A wedding invitation page built for a couple. One animated Arabic page carries the invitation, their details and the music, in plain HTML, CSS and JavaScript, and it is deployed as a static site on Vercel so the couple can send a link to their guests.",
-      techStack: ["HTML", "CSS", "JavaScript", "Vercel static hosting"],
-      features: [
-        "One page: the invitation, the couple's details and the music on a single scrolling page.",
-        "Made to be shared: a link the couple can send to guests.",
-      ],
-      architecture:
-        "A single HTML file with an mp3 beside it and a vercel.json for hosting. No build step and no server: Vercel serves the file as it is.",
     },
   },
 ];

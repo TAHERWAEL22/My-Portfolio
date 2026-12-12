@@ -126,14 +126,6 @@ export const PROFILE = {
         "An office system built for his family's accounting office (مكتب محاسبة وائل طاهر): clients with fixed monthly amounts, a monthly statement for every client in one action, receipts with phone camera capture, and automatic backups. A dependency-free Node server on one office PC that the other machines and phones open over the office Wi-Fi.",
       stack: ["Node.js", "JavaScript", "SQLite"],
     },
-    {
-      name: "Wedding invitation site",
-      live: "https://ziad-and-amani-wedding.vercel.app",
-      status: "Built for a couple",
-      detail:
-        "An interactive wedding invitation built for a couple: one animated Arabic page with their details and music, in plain HTML, CSS and JavaScript, deployed as a static site on Vercel.",
-      stack: ["HTML", "CSS", "JavaScript", "Vercel"],
-    },
   ],
 
   skills: {
@@ -288,12 +280,6 @@ export const PROFILE_AR = {
       status: "بيشتغل محلي في مكتب المحاسبة بتاع العيلة",
       detail:
         "نظام مكتب اتعمل لمكتب محاسبة العيلة (مكتب محاسبة وائل طاهر): عملاء بمبالغ شهرية ثابتة، وكشف شهري لكل العملاء بضغطة، وإيصالات بتصوير بالموبايل، ونسخ احتياطي تلقائي. سيرفر Node من غير مكتبات خارجية على جهاز واحد في المكتب، وباقي الأجهزة والموبايلات بتفتحه على واي فاي المكتب.",
-    },
-    {
-      name: "Wedding invitation site",
-      status: "اتعمل لعروسين",
-      detail:
-        "دعوة فرح تفاعلية اتعملت لعروسين: صفحة عربي واحدة متحركة فيها تفاصيلهم والموسيقى، بـ HTML وCSS وJavaScript، ومنشورة كموقع ثابت على Vercel.",
     },
   ],
 
