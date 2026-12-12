@@ -9,6 +9,29 @@ import { useParams, notFound } from "next/navigation";
 import { projects } from "@/constants/projects";
 import { cn } from "@/lib/utils";
 
+const sanadShots = [
+  {
+    src: "/sanad/home.webp",
+    title: "Individual home",
+    caption: "Requests, doctors and payments on one screen.",
+  },
+  {
+    src: "/sanad/request.webp",
+    title: "New request",
+    caption: "Type, city, details, or speak it instead of typing.",
+  },
+  {
+    src: "/sanad/map.webp",
+    title: "Volunteer map",
+    caption: "Nearby requests on the map, filtered by type.",
+  },
+  {
+    src: "/sanad/price-offer.webp",
+    title: "Doctor price offer",
+    caption: "Accept the offer, send a counter offer, or refuse.",
+  },
+];
+
 const ProjectDetail = () => {
   const params = useParams();
   const project = projects.find((p) => p.id === params.id);
@@ -20,6 +43,7 @@ const ProjectDetail = () => {
   const isHelal = project.id === 'helal';
   const isAria = project.id === 'aria';
   const isZamak = project.id === 'zamak';
+  const isSanad = project.id === 'sanad';
 
   // A testing engagement is not a build: it has a scope and a method, not a
   // stack and an architecture, so its case study uses its own section names.
@@ -47,6 +71,7 @@ const ProjectDetail = () => {
     { id: "features", title: isAria ? "Intelligence" : headings.features, icon: <Zap className="h-4 w-4" /> },
     { id: "architecture", title: isAria ? "Security Protocols" : headings.architecture, icon: <Shield className="h-4 w-4" /> },
     isHelal ? { id: "gallery", title: "Experience", icon: <Sparkles className="h-4 w-4" /> } : null,
+    isSanad ? { id: "screens", title: "Screens", icon: <Layers className="h-4 w-4" /> } : null,
     project.documentation?.codeSnippet ? { id: "code", title: isAria ? "System Prompt" : "Core Logic", icon: <Code className="h-4 w-4" /> } : null,
   ].filter(Boolean) as { id: string, title: string, icon: React.ReactNode }[];
 
@@ -265,6 +290,58 @@ const ProjectDetail = () => {
                   className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
                 />
               </motion.div>
+            )}
+
+            {isSanad && (
+              <section id="screens" className="mb-24 scroll-mt-24 space-y-8">
+                <div className="flex items-center gap-6">
+                  <h2 className="text-2xl font-bold tracking-tight text-white">Screens from the running app</h2>
+                  <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
+                </div>
+                <p className="max-w-2xl text-sm leading-relaxed text-gray-500">
+                  The app and the admin panel running on a local build with seed
+                  data: test accounts only, no real users. The interface is
+                  Arabic with an English toggle, and light and dark themes.
+                </p>
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                  {sanadShots.map((shot) => (
+                    <figure key={shot.src} className="space-y-3">
+                      <div className="relative aspect-[390/844] overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+                        <Image
+                          src={shot.src}
+                          alt={`Sanad: ${shot.title}`}
+                          fill
+                          sizes="(max-width: 640px) 45vw, 22vw"
+                          className="object-cover object-top"
+                        />
+                      </div>
+                      <figcaption className="space-y-1">
+                        <p className="text-sm font-semibold text-white">{shot.title}</p>
+                        <p className="text-xs leading-relaxed text-gray-500">{shot.caption}</p>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+                <figure className="space-y-3 pt-4">
+                  <div className="relative aspect-[1440/1000] overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+                    <Image
+                      src="/sanad/admin.webp"
+                      alt="Sanad admin panel: requests overview"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 1100px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="space-y-1">
+                    <p className="text-sm font-semibold text-white">Admin panel</p>
+                    <p className="text-xs leading-relaxed text-gray-500">
+                      Requests with payment and negotiation status, the platform
+                      fee on each one, plus users, reports, specialties and the
+                      activity log. Arabic and English.
+                    </p>
+                  </figcaption>
+                </figure>
+              </section>
             )}
 
             {/* Documentation Content */}

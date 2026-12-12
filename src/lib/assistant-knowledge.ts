@@ -9,7 +9,7 @@
 export const PROFILE = {
   name: "Taher Wael",
   nameAr: "طاهر وائل",
-  location: "Cairo, Egypt",
+  location: "Mansoura, Egypt",
   headline: "AI and front-end developer who also tests products for security",
   born: "2006 (20 years old)",
   status: "Undergraduate student at the Faculty of Artificial Intelligence, Delta University for Science and Technology, Egypt. Still studying.",
@@ -347,7 +347,7 @@ export function arabicFacts(): string {
       ...PROFILE_AR,
       name: PROFILE.name,
       nameAr: PROFILE.nameAr,
-      location: "القاهرة، مصر",
+      location: "المنصورة، مصر",
       contact: PROFILE.contact,
       projects: PROFILE_AR.projects.map((project, index) => {
         const source = PROFILE.projects[index];

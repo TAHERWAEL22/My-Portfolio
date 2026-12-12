@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Lock, CheckCircle } from "lucide-react";
+import { Send, Mail, CheckCircle } from "lucide-react";
 
 const Contact = () => {
   const [name, setName] = useState("");
@@ -26,7 +26,7 @@ const Contact = () => {
       <div className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-gradient-to-b from-white/5 to-transparent p-8 md:p-16">
         <div className="mb-12 text-center">
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-cyber-orange/10">
-            <Lock className="h-8 w-8 text-cyber-orange" />
+            <Mail className="h-8 w-8 text-cyber-orange" />
           </div>
           <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">Get in Touch</h2>
           <p className="text-gray-400">
@@ -103,7 +103,7 @@ const Contact = () => {
                   className="flex w-full items-center justify-center gap-3 rounded-xl bg-cyber-orange py-4 font-bold text-white transition-shadow hover:shadow-[0_0_30px_rgba(255,107,0,0.3)]"
                 >
                   <Send className="h-5 w-5" />
-                  Send Encrypted Message
+                  Open in your mail app
                 </motion.button>
               )}
             </AnimatePresence>
