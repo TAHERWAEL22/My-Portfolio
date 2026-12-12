@@ -13,8 +13,11 @@ import {
   Stethoscope,
 } from "lucide-react";
 
+export type ProjectGroup = "professional" | "personal" | "university";
+
 export interface Project {
   id: string;
+  group: ProjectGroup;
   title: string;
   image?: string;
   description: string;
@@ -36,6 +39,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "aria",
+    group: "personal",
     title: "ARIA - AI Gym Coach",
     image: "/aria-dashboard.png",
     description:
@@ -67,6 +71,7 @@ export const projects: Project[] = [
   },
   {
     id: "zawqna",
+    group: "professional",
     title: "Zawqna (ذوقنا)",
     image: "/zawqna.webp",
     description:
@@ -102,6 +107,7 @@ export const projects: Project[] = [
   },
   {
     id: "zamak",
+    group: "professional",
     title: "Zemamk (زمامك) - QA & Security Testing",
     image: "/zemamk.webp",
     description:
@@ -132,6 +138,7 @@ export const projects: Project[] = [
   },
   {
     id: "strex-suite",
+    group: "university",
     title: "STREX + VaultGuard Suite",
     description:
       "A local desktop suite that puts two security tools behind one interface: STREX, an AI agent that scans a target for weaknesses, and VaultGuard, a local key vault and file scanner. I designed and built the combined suite and its interface from scratch, and extended STREX substantially on top of its open-source engine. Built on strix (Apache-2.0) and on VaultGuard by Amir Elnagaar.",
@@ -165,6 +172,7 @@ export const projects: Project[] = [
   },
   {
     id: "sanad",
+    group: "professional",
     title: "Sanad (سند)",
     description:
       "An assistance platform for people with disabilities: someone posts a request for help, and a nearby volunteer, or a doctor such as a physiotherapist or speech therapist, accepts it. A Flutter app, a FastAPI and PostgreSQL backend, and a Next.js admin dashboard, in Arabic and English. Credited to Team Sanad.",
@@ -196,6 +204,7 @@ export const projects: Project[] = [
   },
   {
     id: "helal",
+    group: "personal",
     title: "Helal Store",
     description:
       "An e-commerce platform on Next.js 14 and Supabase: product search and filtering, a cart and checkout, and a private admin dashboard with live order alerts, stock tracking and sales figures. Products load in bulk from Excel or CSV with Arabic or English headers. Experimental, not deployed publicly.",
@@ -226,6 +235,7 @@ export const projects: Project[] = [
   },
   {
     id: "clinic",
+    group: "university",
     title: "Advanced Clinic Management System",
     description:
       "A Windows desktop app for a small clinic: patient records, doctors, appointments with a reschedule window, a dashboard and a monthly earnings report. WPF on .NET 8 with Entity Framework Core over a local SQLite database.",
@@ -255,6 +265,7 @@ export const projects: Project[] = [
   },
   {
     id: "ccs-chest-xray",
+    group: "university",
     title: "CCS - Chest X-ray effusion screener",
     description:
       "A course project for a computational cognitive science class: a MobileNetV2 network estimates the probability of pleural effusion from a chest radiograph, and a Streamlit page turns that number into a decision with a loss matrix and a prevalence prior you can move with sliders. Trained on a 4,032-image slice of NIH ChestX-ray14, 0.838 ROC AUC on 849 held-out images. A student project, not a medical device.",
@@ -287,6 +298,7 @@ export const projects: Project[] = [
   },
   {
     id: "portfolio",
+    group: "personal",
     title: "This portfolio site",
     image: "/portfolio-site.webp",
     description:
@@ -317,6 +329,7 @@ export const projects: Project[] = [
   },
   {
     id: "accounting-office",
+    group: "personal",
     title: "Accounting office system",
     description:
       "An office system built for my family's accounting office, مكتب محاسبة وائل طاهر: clients with their fixed monthly amounts, a monthly statement for every client in one action, receipts with camera capture, and automatic backups. One office PC runs it; the other machines and phones open it over the office Wi-Fi.",
@@ -346,6 +359,7 @@ export const projects: Project[] = [
   },
   {
     id: "wedding-invitation",
+    group: "personal",
     title: "Wedding invitation site",
     image: "/wedding-invitation.webp",
     description:
