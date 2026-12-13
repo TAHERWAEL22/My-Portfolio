@@ -4,6 +4,8 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ChatAssistant from "@/components/ChatAssistant";
+import AmbientBackground from "@/components/AmbientBackground";
+import CustomCursor from "@/components/CustomCursor";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,10 +21,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={cn(inter.className, "min-h-screen antialiased cyber-grid")}>
+      <body className={cn(inter.className, "min-h-screen antialiased")}>
+        <AmbientBackground />
         {children}
         <WhatsAppButton />
         <ChatAssistant />
+        <CustomCursor />
       </body>
     </html>
   );

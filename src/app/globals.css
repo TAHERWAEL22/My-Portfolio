@@ -12,7 +12,7 @@ html {
 }
 
 .dark {
-  --background: #0a192f;
+  --background: #060b16;
   --foreground: #ededed;
 }
 
@@ -20,18 +20,21 @@ html {
   body {
     @apply bg-background text-foreground transition-colors duration-300;
   }
+
+  ::selection {
+    @apply bg-cyber-orange/30 text-white;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
-  
-  .cyber-grid {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+    background-size: 26px 26px;
+    background-position: -13px -13px;
   }
 
   .glow-orange {
@@ -40,5 +43,116 @@ html {
 
   .glow-blue {
     text-shadow: 0 0 10px rgba(0, 229, 255, 0.5), 0 0 20px rgba(0, 229, 255, 0.3);
+  }
+}
+
+/* ---------- calm ambient background ---------- */
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 6%, 0) scale(1.12);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-6%, -4%, 0) scale(0.94);
+  }
+}
+
+@keyframes drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -7%, 0) scale(1.14);
+  }
+}
+
+.ambient-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.ambient-a {
+  animation: drift-a 34s ease-in-out infinite;
+}
+
+.ambient-b {
+  animation: drift-b 44s ease-in-out infinite;
+}
+
+.ambient-c {
+  animation: drift-c 54s ease-in-out infinite;
+}
+
+/* ---------- flip cards (hover on desktop only) ---------- */
+/* The two faces rotate and cross-fade instead of relying on backface-visibility,
+   which Chrome drops as soon as a face carries overflow: hidden. */
+.flip-card {
+  perspective: 1200px;
+}
+
+.flip-front,
+.flip-back {
+  transition: opacity 280ms ease, transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip-back {
+  opacity: 0;
+  transform: rotateY(-90deg);
+  pointer-events: none;
+  transition-delay: 0ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:hover .flip-front {
+    opacity: 0;
+    transform: rotateY(90deg);
+  }
+
+  .flip-card:hover .flip-back {
+    opacity: 1;
+    transform: rotateY(0deg);
+    pointer-events: auto;
+    transition-delay: 110ms;
+  }
+}
+
+/* ---------- custom cursor ---------- */
+.cursor-hidden,
+.cursor-hidden * {
+  cursor: none !important;
+}
+
+.cursor-hidden input,
+.cursor-hidden textarea {
+  cursor: text !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-a,
+  .ambient-b,
+  .ambient-c {
+    animation: none;
+  }
+
+  .flip-front,
+  .flip-back {
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }

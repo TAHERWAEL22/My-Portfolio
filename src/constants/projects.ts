@@ -24,6 +24,7 @@ export interface Project {
   tags: string[];
   icon: any;
   color: string;
+  accent?: string;
   link: string;
   github: string;
   documentation?: {
@@ -38,6 +39,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "aria",
+    accent: "linear-gradient(140deg, #7C5CFF 0%, #4F46E5 100%)",
     group: "personal",
     title: "ARIA - AI Gym Coach",
     image: "/aria-dashboard.png",
@@ -70,6 +72,7 @@ export const projects: Project[] = [
   },
   {
     id: "zawqna",
+    accent: "linear-gradient(140deg, #FF6B00 0%, #FF9E2C 100%)",
     group: "professional",
     title: "Zawqna (ذوقنا)",
     image: "/zawqna.webp",
@@ -106,6 +109,7 @@ export const projects: Project[] = [
   },
   {
     id: "zamak",
+    accent: "linear-gradient(140deg, #00E5FF 0%, #0072FF 100%)",
     group: "professional",
     title: "Zemamk (زمامك) - QA & Security Testing",
     image: "/zemamk.webp",
@@ -137,6 +141,7 @@ export const projects: Project[] = [
   },
   {
     id: "strex-suite",
+    accent: "linear-gradient(140deg, #00D3A7 0%, #00A3FF 100%)",
     group: "university",
     title: "STREX + VaultGuard Suite",
     description:
@@ -171,6 +176,8 @@ export const projects: Project[] = [
   },
   {
     id: "sanad",
+    image: "/sanad/home.webp",
+    accent: "linear-gradient(140deg, #FF8A3D 0%, #FF4D6D 100%)",
     group: "professional",
     title: "Sanad (سند)",
     description:
@@ -203,6 +210,8 @@ export const projects: Project[] = [
   },
   {
     id: "helal",
+    image: "/helal/storefront.webp",
+    accent: "linear-gradient(140deg, #A3E635 0%, #10B981 100%)",
     group: "personal",
     title: "Helal Store",
     description:
@@ -234,6 +243,7 @@ export const projects: Project[] = [
   },
   {
     id: "clinic",
+    accent: "linear-gradient(140deg, #475569 0%, #0F172A 100%)",
     group: "university",
     title: "Advanced Clinic Management System",
     description:
@@ -264,6 +274,7 @@ export const projects: Project[] = [
   },
   {
     id: "ccs-chest-xray",
+    accent: "linear-gradient(140deg, #38BDF8 0%, #2563EB 100%)",
     group: "university",
     title: "CCS - Chest X-ray effusion screener",
     description:
@@ -297,6 +308,7 @@ export const projects: Project[] = [
   },
   {
     id: "portfolio",
+    accent: "linear-gradient(140deg, #F472B6 0%, #7C3AED 100%)",
     group: "personal",
     title: "This portfolio site",
     image: "/portfolio-site.webp",
@@ -328,6 +340,7 @@ export const projects: Project[] = [
   },
   {
     id: "accounting-office",
+    accent: "linear-gradient(140deg, #F59E0B 0%, #B45309 100%)",
     group: "personal",
     title: "Accounting office system",
     description:
