@@ -29,7 +29,7 @@ const groups: {
     kicker: "Built on my own",
     title: "Personal Projects",
     blurb: "End to end, from the first commit to the deployed link.",
-    ids: ["accounting-office", "aria", "helal", "portfolio"],
+    ids: ["accounting-office", "aria", "trevo", "portfolio"],
   },
   {
     key: "university",

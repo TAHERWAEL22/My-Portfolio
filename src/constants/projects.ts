@@ -209,39 +209,6 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "helal",
-    image: "/helal/storefront.webp",
-    accent: "linear-gradient(140deg, #A3E635 0%, #10B981 100%)",
-    group: "personal",
-    title: "Helal Store",
-    description:
-      "An e-commerce platform on Next.js 14 and Supabase: product search and filtering, a cart and checkout, and a private admin dashboard with live order alerts, stock tracking and sales figures. Products load in bulk from Excel or CSV with Arabic or English headers. Experimental, not deployed publicly.",
-    tags: ["Next.js 14", "Supabase", "TypeScript", "Tailwind CSS"],
-    icon: ShoppingCart,
-    color: "border-cyber-blue/50",
-    link: "",
-    github: "https://github.com/TAHERWAEL22/HELAL-STORE",
-    documentation: {
-      summary:
-        "Helal Store is an e-commerce platform: a storefront with search and filtering, a cart and checkout, and a private admin dashboard. New orders appear in the dashboard immediately with a visual and a sound alert and move through pending, preparing, shipped and delivered. Products can be loaded in bulk from Excel or CSV, with Arabic or English column headers mapped automatically. It is experimental and not deployed publicly.",
-      techStack: [
-        "Next.js 14 App Router",
-        "Supabase for PostgreSQL, auth and realtime",
-        "TypeScript and Tailwind CSS",
-        "Twilio for order messages",
-        "SQL migrations checked into the repo",
-      ],
-      features: [
-        "Real-time orders: a new order shows up in the dashboard at once, with a sound alert.",
-        "Inventory: initial stock, current stock and sold quantities tracked per product.",
-        "Bulk upload: Excel or CSV import that cleans prices and maps Arabic or English headers.",
-        "A separate admin area: orders, stock and sales figures behind a sign-in.",
-      ],
-      architecture:
-        "Next.js App Router with Supabase as the database, auth and realtime layer. SQL migrations in the repo define products, orders and the row-level policies that protect them. The admin dashboard is a separate signed-in surface from the storefront. The Supabase project is paused, so the store is not publicly reachable.",
-    },
-  },
-  {
     id: "clinic",
     accent: "linear-gradient(140deg, #475569 0%, #0F172A 100%)",
     group: "university",
@@ -337,6 +304,20 @@ export const projects: Project[] = [
       architecture:
         "App Router pages plus one server route (app/api/chat) that builds the system prompt from src/lib/assistant-knowledge.ts, rate limits per caller and calls Gemini. Deployed on Vercel, with security headers set in vercel.json.",
     },
+  },
+  {
+    id: "trevo",
+    group: "personal",
+    title: "TREVO Store",
+    image: "/trevo.webp",
+    accent: "linear-gradient(140deg, #F9A8D4 0%, #EC4899 100%)",
+    description:
+      "An Egyptian streetwear store I built and maintain: a bilingual Arabic and English Next.js 15 storefront with product pages, a size guide, a cart and WhatsApp checkout, plus an admin panel on PostgreSQL. My own project, not client work.",
+    tags: ["Next.js 15", "PostgreSQL", "WhatsApp checkout", "Arabic + English"],
+    icon: ShoppingCart,
+    color: "border-cyber-orange/50",
+    link: "https://trevo-store.vercel.app/ar",
+    github: "",
   },
   {
     id: "accounting-office",
